@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ice Watch Finland</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+<link rel="stylesheet" href="./style.css">
 <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+<<<<<<< HEAD
 <style>
   :root { --warn:#b3261e; --ink:#14212b; --bg:#ffffff; }
   * { box-sizing: border-box; }
@@ -36,6 +38,8 @@
   .pin { width:22px; height:22px; background:#888; border:3px dashed #fff; border-radius:50%; box-shadow:0 0 0 2px #555; cursor:pointer; }
   @media (max-width:600px) { #controls { max-width: calc(100% - 24px); } #legend { display:none; } }
 </style>
+=======
+>>>>>>> c15633f79cb2ec6fc05a7274412a8e4424aff54d
 </head>
 <body>
 
@@ -48,11 +52,15 @@
   <button id="demoBtn" type="button">Jump to last winter (demo)</button>
   <button id="prevBtn" type="button">Show 7 days earlier</button>
   <div id="stamp"></div>
+<<<<<<< HEAD
   <div id="iceObservationStatus" role="status" aria-live="polite">Loading recent SYKE lake-ice measurements…</div>
   <div id="iceObservationSource">
     Source: <a href="https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/" target="_blank" rel="noopener noreferrer">SYKE Hydrology API</a>.
     Measurements describe the station only, not nearby ice safety.
   </div>
+=======
+  <div id="sykeSyncDate" style="margin-top:6px; font-size:12px; color:#334155;"></div>
+>>>>>>> c15633f79cb2ec6fc05a7274412a8e4424aff54d
   <div id="caution">
     <strong>Be extra careful:</strong> open water means no ice. Areas that look different
     from the earlier date may have changing ice. Use the "7 days earlier" button to compare.
@@ -145,56 +153,6 @@ document.getElementById("prevBtn").addEventListener("click", () => {
   d.setUTCDate(d.getUTCDate() - 7);
   setIce(iso(d));
 });
-
-// Interactive mock user report
-const mockReport = {
-  thickness: 8,
-  posted: "2 days ago",
-  confirms: 1,
-  disputes: 0
-};
-
-function getReportHtml() {
-  let badgeClass = "badge";
-  let badgeText = "UNVERIFIED";
-  if (mockReport.disputes > mockReport.confirms) {
-    badgeClass = "badge disputed";
-    badgeText = "DISPUTED";
-  } else if (mockReport.confirms >= 3) {
-    badgeClass = "badge verified";
-    badgeText = "COMMUNITY VERIFIED";
-  }
-
-  return `
-    <div>
-      <span class="${badgeClass}">${badgeText}</span> <strong>User report</strong><br>
-      Thickness: ~${mockReport.thickness} cm (measured with ice pick)<br>
-      Posted: ${mockReport.posted} | Confirms: <strong>${mockReport.confirms}</strong>, Disputes: <strong>${mockReport.disputes}</strong><br>
-      <em>Unconfirmed. Not checked by authorities. Do not rely on it.</em><br>
-      <div style="margin-top:6px;">
-        <button type="button" id="confirmBtn">Confirm (+1)</button>
-        <button type="button" id="disputeBtn">Dispute (+1)</button>
-      </div>
-    </div>
-  `;
-}
-
-const pinEl = document.createElement("div");
-pinEl.className = "pin";
-const mockPopup = new maplibregl.Popup({ offset: 14 }).setHTML(getReportHtml());
-
-mockPopup.on("open", () => {
-  const el = mockPopup.getElement();
-  const cBtn = el.querySelector("#confirmBtn");
-  const dBtn = el.querySelector("#disputeBtn");
-  if (cBtn) cBtn.onclick = () => { mockReport.confirms++; mockPopup.setHTML(getReportHtml()); };
-  if (dBtn) dBtn.onclick = () => { mockReport.disputes++; mockPopup.setHTML(getReportHtml()); };
-});
-
-new maplibregl.Marker({ element: pinEl })
-  .setLngLat([25.65, 61.0])
-  .setPopup(mockPopup)
-  .addTo(map);
 </script>
 
 <script src="./icedata.js"></script>
