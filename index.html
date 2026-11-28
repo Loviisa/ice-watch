@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice Watch Finland</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+<style>
+  :root { --warn:#b3261e; --ink:#14212b; --bg:#ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--ink); }
+  #warning {
+    position:absolute; z-index:5; top:0; left:0; right:0;
+    background:var(--warn); color:#fff; padding:10px 14px; font-weight:600; font-size:15px; text-align:center;
+  }
+  #map { position:absolute; top:44px; bottom:0; left:0; right:0; }
+  .panel {
+    position:absolute; z-index:4; background:var(--bg); border-radius:10px; padding:12px 14px;
+    box-shadow:0 2px 10px rgba(0,0,0,.25); font-size:14px; line-height:1.4;
+  }
+  #controls { top:58px; left:12px; max-width:290px; }
+  #controls label { display:block; font-weight:600; margin-bottom:4px; }
+  #controls input[type=date] { font-size:15px; padding:4px 6px; width:100%; }
+  #controls button { margin-top:8px; font-size:14px; padding:6px 10px; cursor:pointer; }
+  #stamp { margin-top:8px; font-size:13px; }
+  #caution { margin-top:10px; padding:8px; background:#fff3cd; border-left:4px solid #e0a800; border-radius:4px; font-size:13px; }
+  #legend { bottom:28px; left:12px; max-width:290px; font-size:13px; }
+  #legend img { display:block; margin-top:6px; max-width:100%; }
+  .badge { display:inline-block; background:#6b6b6b; color:#fff; font-size:11px; padding:1px 6px; border-radius:8px; margin-right:4px; }
+  .pin { width:22px; height:22px; background:#888; border:3px dashed #fff; border-radius:50%; box-shadow:0 0 0 2px #555; cursor:pointer; }
+  @media (max-width:600px) { #controls { max-width: calc(100% - 24px); } #legend { display:none; } }
+</style>
+</head>
+<body>
+
+<div id="warning">This map cannot tell you ice is safe. Never rely on it alone. Check the ice yourself and never go alone.</div>
+<div id="map"></div>
+
+<div id="controls" class="panel">
+  <label for="date">Satellite date</label>
+  <input type="date" id="date">
+  <button id="demoBtn" type="button">Jump to last winter (demo)</button>
+  <button id="prevBtn" type="button">Show 7 days earlier</button>
+  <div id="stamp"></div>
+  <div id="caution">
+    <strong>Be extra careful:</strong> open water means no ice. Areas that look different
+    from the earlier date may have changing ice. Use the "7 days earlier" button to compare.
+    Satellites cannot measure ice thickness.
+  </div>
+</div>
+
+<div id="legend" class="panel">
+  <strong>Satellite ice classes</strong>
+  <img id="legendImg" alt="Legend" onerror="this.style.display='none'">
+  <div style="margin-top:6px"><span class="badge">!</span>No colour means safe. There is no "safe" class.</div>
+</div>
+
+<script>
+// ---------------------------------------------------------------
+// 1) PASTE YOUR NLS (Maanmittauslaitos) API KEY BETWEEN THE QUOTES
+//    Leave empty to use the OpenStreetMap fallback map.
+// ---------------------------------------------------------------
+const NLS_API_KEY = "";
+
+const SYKE_WMS = "https://geoserver2.ymparisto.fi/geoserver/eo/wms";
+const ICE_LAYER = "eo:EO_MR_VIIRS_LIE";          // Syke lake ice extent, VIIRS, 2024-
+const DEMO_DATE = "2025-03-01";                   // a date inside last winter's data
+
+function iso(d) { return d.toISOString().slice(0, 10); }
+function daysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); }
+
+// Base map style: NLS vector tiles if key given, otherwise OpenStreetMap
+let style, attribution;
+if (NLS_API_KEY) {
+  style = "https://avoin-karttakuva.maanmittauslaitos.fi/vectortiles/stylejson/v20/taustakartta.json" +
+          "?TileMatrixSet=WGS84_Pseudo-Mercator&api-key=" + encodeURIComponent(NLS_API_KEY);
+} else {
+  style = {
+    version: 8,
+    sources: { osm: { type: "raster", tileSize: 256, maxzoom: 19,
+      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      attribution: "© OpenStreetMap contributors" } },
+    layers: [{ id: "osm", type: "raster", source: "osm" }]
+  };
+}
+
+const map = new maplibregl.Map({
+  container: "map",
+  style: style,
+  center: [25.0, 61.2],   // southern Finland (one region for v1)
+  zoom: 7
+});
+map.addControl(new maplibregl.NavigationControl(), "top-right");
+map.addControl(new maplibregl.AttributionControl({
+  compact: true,
+  customAttribution: "Lake ice: Syke / Copernicus (CC BY 4.0)" +
+    (NLS_API_KEY ? " | Base map: © Maanmittauslaitos (CC BY 4.0)" : "")
+}));
+
+function iceTileUrl(date) {
+  return SYKE_WMS + "?service=WMS&version=1.1.1&request=GetMap&layers=" + ICE_LAYER +
+    "&styles=&format=image/png&transparent=true&width=256&height=256&srs=EPSG:3857" +
+    "&bbox={bbox-epsg-3857}&time=" + date;
+}
+
+let currentDate = daysAgo(2);
+
+function setIce(date) {
+  currentDate = date;
+  document.getElementById("date").value = date;
+  if (map.getLayer("ice")) map.removeLayer("ice");
+  if (map.getSource("ice")) map.removeSource("ice");
+  map.addSource("ice", { type: "raster", tileSize: 256, tiles: [iceTileUrl(date)] });
+  map.addLayer({ id: "ice", type: "raster", source: "ice", paint: { "raster-opacity": 0.75 } });
+  // keep the mock pin on top if present
+  document.getElementById("stamp").innerHTML =
+    "<strong>Data date:</strong> " + date +
+    "<br>Satellite pictures can be days old and clouds can hide the ice. " +
+    "If no colours appear, there is no data for this date.";
+}
+
+map.on("load", () => {
+  setIce(currentDate);
+  document.getElementById("legendImg").src = SYKE_WMS +
+    "?service=WMS&version=1.1.1&request=GetLegendGraphic&format=image/png&layer=" + ICE_LAYER;
+});
+
+document.getElementById("date").addEventListener("change", e => { if (e.target.value) setIce(e.target.value); });
+document.getElementById("demoBtn").addEventListener("click", () => setIce(DEMO_DATE));
+document.getElementById("prevBtn").addEventListener("click", () => {
+  const d = new Date(currentDate); d.setDate(d.getDate() - 7); setIce(iso(d));
+});
+
+// Mock user report (UNVERIFIED) - placeholder for the real feature
+const pinEl = document.createElement("div");
+pinEl.className = "pin";
+new maplibregl.Marker({ element: pinEl })
+  .setLngLat([25.65, 61.0])
+  .setPopup(new maplibregl.Popup({ offset: 14 }).setHTML(
+    '<span class="badge">UNVERIFIED</span> <strong>Mock user report</strong><br>' +
+    'Thickness: ~8 cm (measured with ice pick)<br>Posted: 2 days ago<br>' +
+    '<em>Unconfirmed. Not checked by anyone. Do not rely on it.</em><br>' +
+    '<button type="button">Confirm</button> <button type="button">Dispute</button>'))
+  .addTo(map);
+</script>
+</body>
+</html>
