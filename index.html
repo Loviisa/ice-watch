@@ -5,34 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ice Watch Finland</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+<link rel="stylesheet" href="./style.css">
 <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
-<style>
-  :root { --warn:#b3261e; --ink:#14212b; --bg:#ffffff; }
-  * { box-sizing: border-box; }
-  html, body { margin:0; height:100%; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--ink); }
-  #warning {
-    position:absolute; z-index:5; top:0; left:0; right:0;
-    background:var(--warn); color:#fff; padding:10px 14px; font-weight:600; font-size:15px; text-align:center;
-  }
-  #map { position:absolute; top:44px; bottom:0; left:0; right:0; }
-  .panel {
-    position:absolute; z-index:4; background:var(--bg); border-radius:10px; padding:12px 14px;
-    box-shadow:0 2px 10px rgba(0,0,0,.25); font-size:14px; line-height:1.4;
-  }
-  #controls { top:58px; left:12px; max-width:290px; }
-  #controls label { display:block; font-weight:600; margin-bottom:4px; }
-  #controls input[type=date] { font-size:15px; padding:4px 6px; width:100%; }
-  #controls button { margin-top:8px; font-size:14px; padding:6px 10px; cursor:pointer; }
-  #stamp { margin-top:8px; font-size:13px; }
-  #caution { margin-top:10px; padding:8px; background:#fff3cd; border-left:4px solid #e0a800; border-radius:4px; font-size:13px; }
-  #legend { bottom:28px; left:12px; max-width:290px; font-size:13px; }
-  #legend img { display:block; margin-top:6px; max-width:100%; }
-  .badge { display:inline-block; background:#6b6b6b; color:#fff; font-size:11px; padding:2px 6px; border-radius:8px; margin-right:4px; font-weight:600; }
-  .badge.verified { background:#1e7e34; }
-  .badge.disputed { background:#b3261e; }
-  .pin { width:22px; height:22px; background:#888; border:3px dashed #fff; border-radius:50%; box-shadow:0 0 0 2px #555; cursor:pointer; }
-  @media (max-width:600px) { #controls { max-width: calc(100% - 24px); } #legend { display:none; } }
-</style>
 </head>
 <body>
 
@@ -45,6 +19,7 @@
   <button id="demoBtn" type="button">Jump to last winter (demo)</button>
   <button id="prevBtn" type="button">Show 7 days earlier</button>
   <div id="stamp"></div>
+  <div id="sykeSyncDate" style="margin-top:6px; font-size:12px; color:#334155;"></div>
   <div id="caution">
     <strong>Be extra careful:</strong> open water means no ice. Areas that look different
     from the earlier date may have changing ice. Use the "7 days earlier" button to compare.
@@ -137,56 +112,6 @@ document.getElementById("prevBtn").addEventListener("click", () => {
   d.setUTCDate(d.getUTCDate() - 7);
   setIce(iso(d));
 });
-
-// Interactive mock user report
-const mockReport = {
-  thickness: 8,
-  posted: "2 days ago",
-  confirms: 1,
-  disputes: 0
-};
-
-function getReportHtml() {
-  let badgeClass = "badge";
-  let badgeText = "UNVERIFIED";
-  if (mockReport.disputes > mockReport.confirms) {
-    badgeClass = "badge disputed";
-    badgeText = "DISPUTED";
-  } else if (mockReport.confirms >= 3) {
-    badgeClass = "badge verified";
-    badgeText = "COMMUNITY VERIFIED";
-  }
-
-  return `
-    <div>
-      <span class="${badgeClass}">${badgeText}</span> <strong>User report</strong><br>
-      Thickness: ~${mockReport.thickness} cm (measured with ice pick)<br>
-      Posted: ${mockReport.posted} | Confirms: <strong>${mockReport.confirms}</strong>, Disputes: <strong>${mockReport.disputes}</strong><br>
-      <em>Unconfirmed. Not checked by authorities. Do not rely on it.</em><br>
-      <div style="margin-top:6px;">
-        <button type="button" id="confirmBtn">Confirm (+1)</button>
-        <button type="button" id="disputeBtn">Dispute (+1)</button>
-      </div>
-    </div>
-  `;
-}
-
-const pinEl = document.createElement("div");
-pinEl.className = "pin";
-const mockPopup = new maplibregl.Popup({ offset: 14 }).setHTML(getReportHtml());
-
-mockPopup.on("open", () => {
-  const el = mockPopup.getElement();
-  const cBtn = el.querySelector("#confirmBtn");
-  const dBtn = el.querySelector("#disputeBtn");
-  if (cBtn) cBtn.onclick = () => { mockReport.confirms++; mockPopup.setHTML(getReportHtml()); };
-  if (dBtn) dBtn.onclick = () => { mockReport.disputes++; mockPopup.setHTML(getReportHtml()); };
-});
-
-new maplibregl.Marker({ element: pinEl })
-  .setLngLat([25.65, 61.0])
-  .setPopup(mockPopup)
-  .addTo(map);
 </script>
 
 <script src="./icedata.js"></script>

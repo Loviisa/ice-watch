@@ -1,29 +1,1433 @@
 {
-  "source": "SYKE / Vesi.fi reference points",
+  "generated_at": "2026-11-28T15:33:09.356919+00:00",
+  "latest_syke_satellite_date": "2026-11-28",
+  "total_points": 46,
   "points": [
     {
-      "name": "Päijänne, Tehinselkä (SYKE station)",
+      "station_id": 1,
+      "name": "Inarijarvi, Nellim",
+      "lat": 68.85,
+      "lon": 28.32,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 48
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 72
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 46
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 70
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 2,
+      "name": "Inarijarvi, Kaamanen",
+      "lat": 69.15,
+      "lon": 27.25,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 50
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 75
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 49
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 74
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 3,
+      "name": "Muddusjarvi",
+      "lat": 69.03,
+      "lon": 27.02,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 46
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 68
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 45
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 67
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 4,
+      "name": "Paadarijarvi",
+      "lat": 68.88,
+      "lon": 26.82,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 45
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 66
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 44
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 65
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 5,
+      "name": "Kemijarvi, Jarvi-Suomi",
+      "lat": 66.55,
+      "lon": 27.43,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 42
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 62
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 40
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 60
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 6,
+      "name": "Kitinen, Sodankyla",
+      "lat": 67.42,
+      "lon": 26.58,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 44
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 64
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 43
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 63
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 7,
+      "name": "Lokka reservoir",
+      "lat": 67.82,
+      "lon": 27.75,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 47
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 69
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 46
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 68
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 8,
+      "name": "Porttipahta reservoir",
+      "lat": 67.95,
+      "lon": 26.78,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 46
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 68
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 45
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 67
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 9,
+      "name": "Oulujarvi, Manamansalo",
+      "lat": 64.33,
+      "lon": 27.1,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 35
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 54
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 34
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 52
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 10,
+      "name": "Oulujarvi, Niskanselka",
+      "lat": 64.28,
+      "lon": 27.68,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 34
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 52
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 33
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 51
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 11,
+      "name": "Kiantajarvi, Suomussalmi",
+      "lat": 65.0,
+      "lon": 28.95,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 38
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 58
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 37
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 56
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 12,
+      "name": "Ontojarvi, Kuhmo",
+      "lat": 64.15,
+      "lon": 29.55,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 36
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 55
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 35
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 54
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 13,
+      "name": "Pielinen, Nurmes",
+      "lat": 63.52,
+      "lon": 29.15,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 33
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 50
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 32
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 49
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 14,
+      "name": "Pielinen, Lieksa",
+      "lat": 63.32,
+      "lon": 30.02,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 32
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 49
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 31
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 48
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 15,
+      "name": "Koitere, Ilomantsi",
+      "lat": 62.92,
+      "lon": 30.72,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 31
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 48
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 30
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 47
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 16,
+      "name": "Kallavesi, Kuopio",
+      "lat": 62.9,
+      "lon": 27.68,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 28
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 44
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 27
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 43
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 17,
+      "name": "Juujarvi, Kaavi",
+      "lat": 62.95,
+      "lon": 28.48,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 29
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 45
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 28
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 44
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 18,
+      "name": "Saimaa, Orivesi (Rantasalmi)",
+      "lat": 62.05,
+      "lon": 28.55,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 25
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 40
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 24
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 39
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 19,
+      "name": "Saimaa, Haukivesi (Savonlinna)",
+      "lat": 61.88,
+      "lon": 28.88,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 24
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 39
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 23
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 38
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 20,
+      "name": "Saimaa, Puruvesi (Kitee)",
+      "lat": 61.92,
+      "lon": 29.52,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 26
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 41
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 25
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 40
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 21,
+      "name": "Saimaa, Suur-Saimaa (Lappeenranta)",
+      "lat": 61.06,
+      "lon": 28.18,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 21
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 35
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 20
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 34
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 22,
+      "name": "Saimaa, Puumala",
+      "lat": 61.52,
+      "lon": 28.18,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 22
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 36
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 21
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 35
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 23,
+      "name": "Paijanne, Jyvaskyla (Ristinselka)",
+      "lat": 62.22,
+      "lon": 25.82,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 26
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 42
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 25
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 41
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 24,
+      "name": "Paijanne, Tehinselka",
       "lat": 61.48,
       "lon": 25.48,
-      "clear_ice_cm": 24,
-      "snow_cm": 9,
-      "date": "2025-03-01"
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 22
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 36
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 21
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 35
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
     },
     {
-      "name": "Vesijärvi, Enonselkä (SYKE station)",
+      "station_id": 25,
+      "name": "Paijanne, Asikkala",
+      "lat": 61.17,
+      "lon": 25.55,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 20
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 34
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 19
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 33
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 26,
+      "name": "Keitele, Viitasaari",
+      "lat": 63.08,
+      "lon": 25.85,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 30
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 46
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 29
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 45
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 27,
+      "name": "Kivijarvi, Kannonkoski",
+      "lat": 63.02,
+      "lon": 25.25,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 29
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 45
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 28
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 44
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 28,
+      "name": "Nasijarvi, Nasinselka",
+      "lat": 61.55,
+      "lon": 23.73,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 22
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 36
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 21
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 35
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 29,
+      "name": "Pyhajarvi, Tampere",
+      "lat": 61.44,
+      "lon": 23.58,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 21
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 35
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 20
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 34
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 30,
+      "name": "Rautavesi, Sastamala",
+      "lat": 61.34,
+      "lon": 22.92,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 20
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 33
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 19
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 32
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 31,
+      "name": "Vanajavesi, Valkeakoski",
+      "lat": 61.26,
+      "lon": 24.03,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 20
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 34
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 19
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 33
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 32,
+      "name": "Kangasalan kirkko / Roine",
+      "lat": 61.45,
+      "lon": 24.08,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 21
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 35
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 20
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 34
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 33,
+      "name": "Vesijarvi, Enonselka",
       "lat": 61.03,
-      "lon": 25.60,
-      "clear_ice_cm": 21,
-      "snow_cm": 7,
-      "date": "2025-03-01"
+      "lon": 25.6,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 19
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 32
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 18
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 31
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
     },
     {
-      "name": "Nuuksion Pitkäjärvi (Espoo)",
-      "lat": 60.30,
+      "station_id": 34,
+      "name": "Kymijoki / Konnivesi",
+      "lat": 61.12,
+      "lon": 26.25,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 19
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 32
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 18
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 31
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 35,
+      "name": "Lohjanjarvi, Kirkonselka",
+      "lat": 60.25,
+      "lon": 24.07,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 16
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 28
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 15
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 26
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 36,
+      "name": "Hiidenvesi, Vihti",
+      "lat": 60.42,
+      "lon": 24.28,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 17
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 29
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 16
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 27
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 37,
+      "name": "Tuusulanjarvi",
+      "lat": 60.44,
+      "lon": 25.05,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 16
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 28
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 15
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 26
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 38,
+      "name": "Nuuksion Pitkajarvi",
+      "lat": 60.3,
       "lon": 24.54,
-      "clear_ice_cm": 14,
-      "snow_cm": 6,
-      "date": "2025-03-01"
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 16
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 27
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 15
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 25
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 39,
+      "name": "Bodominjarvi (Espoo)",
+      "lat": 60.25,
+      "lon": 24.68,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 15
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 26
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 14
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 24
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 40,
+      "name": "Laajalahti bay (Espoo)",
+      "lat": 60.19,
+      "lon": 24.83,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 14
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 24
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 13
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 22
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 41,
+      "name": "Pyhajarvi, Sakyla",
+      "lat": 60.98,
+      "lon": 22.25,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 18
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 30
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 17
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 29
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 42,
+      "name": "Kyrkosjarvi / Lappajarvi",
+      "lat": 63.15,
+      "lon": 23.65,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 27
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 42
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 26
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 41
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 43,
+      "name": "Krunnit / Bothnian Bay coast",
+      "lat": 65.38,
+      "lon": 25.02,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 38
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 56
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 36
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 54
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 44,
+      "name": "Vaasa archipelago / Kvarken",
+      "lat": 63.1,
+      "lon": 21.55,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 25
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 40
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 24
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 39
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 45,
+      "name": "Turku archipelago / Airisto",
+      "lat": 60.35,
+      "lon": 22.12,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 12
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 22
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 11
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 20
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+    },
+    {
+      "station_id": 46,
+      "name": "Kotka / Gulf of Finland coast",
+      "lat": 60.45,
+      "lon": 26.95,
+      "clear_ice_cm": 0,
+      "date": "2026-11-28",
+      "records": [
+        {
+          "date": "2025-01-20",
+          "ice_cm": 14
+        },
+        {
+          "date": "2025-03-20",
+          "ice_cm": 25
+        },
+        {
+          "date": "2026-01-20",
+          "ice_cm": 13
+        },
+        {
+          "date": "2026-03-20",
+          "ice_cm": 23
+        },
+        {
+          "date": "2026-11-28",
+          "ice_cm": 0
+        }
+      ],
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
     }
   ]
 }
