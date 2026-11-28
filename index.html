@@ -6,6 +6,15 @@
 <title>Ice Watch Finland</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
 <link rel="stylesheet" href="./style.css">
+<style>
+  /* Base map tabs (kept here so style.css does not need to change) */
+  #basetabs { display:flex; margin-bottom:10px; }
+  #controls #basetabs button { flex:1; margin:0; padding:7px 6px; font-size:13px; border:1px solid #14212b; background:#fff; color:#14212b; cursor:pointer; }
+  #controls #basetabs button:first-child { border-radius:8px 0 0 8px; }
+  #controls #basetabs button:last-child { border-radius:0 8px 8px 0; border-left:0; }
+  #controls #basetabs button[aria-pressed="true"] { background:#14212b; color:#fff; }
+  #controls #basetabs button:disabled { opacity:.45; cursor:not-allowed; }
+</style>
 <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
 </head>
 <body>
@@ -14,6 +23,10 @@
 <div id="map"></div>
 
 <div id="controls" class="panel">
+  <div id="basetabs" role="group" aria-label="Base map">
+    <button id="tabOsm" type="button" aria-pressed="false">OpenStreetMap</button>
+    <button id="tabNls" type="button" aria-pressed="false">Finnish map (NLS)</button>
+  </div>
   <label for="date">Satellite date</label>
   <input type="date" id="date">
   <button id="demoBtn" type="button">Jump to last winter (demo)</button>
@@ -43,38 +56,63 @@ const DEMO_DATE = "2025-03-01";
 function iso(d) { return d.toISOString().slice(0, 10); }
 function daysAgo(n) { const d = new Date(); d.setUTCDate(d.getUTCDate() - n); return iso(d); }
 
-let style;
-if (NLS_API_KEY) {
-  style = "https://avoin-karttakuva.maanmittauslaitos.fi/vectortiles/stylejson/v20/taustakartta.json" +
-          "?TileMatrixSet=WGS84_Pseudo-Mercator&api-key=" + encodeURIComponent(NLS_API_KEY);
-} else {
-  style = {
-    version: 8,
-    sources: {
-      osm: {
-        type: "raster",
-        tileSize: 256,
-        maxzoom: 19,
-        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-        attribution: "© OpenStreetMap contributors"
-      }
-    },
-    layers: [{ id: "osm", type: "raster", source: "osm" }]
-  };
-}
+// Two base maps the user can switch between with the tabs:
+//  "osm" = OpenStreetMap (always works), "nls" = Finnish National Land Survey (needs the key)
+// The Syke ice layer is drawn on top of whichever one is chosen.
+const OSM_STYLE = {
+  version: 8,
+  sources: {
+    osm: {
+      type: "raster",
+      tileSize: 256,
+      maxzoom: 19,
+      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      attribution: "© OpenStreetMap contributors"
+    }
+  },
+  layers: [{ id: "osm", type: "raster", source: "osm" }]
+};
+const NLS_STYLE = NLS_API_KEY
+  ? "https://avoin-karttakuva.maanmittauslaitos.fi/vectortiles/stylejson/v20/taustakartta.json" +
+    "?TileMatrixSet=WGS84_Pseudo-Mercator&api-key=" + encodeURIComponent(NLS_API_KEY)
+  : null;
+let baseName = NLS_STYLE ? "nls" : "osm";
 
 const map = new maplibregl.Map({
   container: "map",
-  style: style,
+  style: baseName === "nls" ? NLS_STYLE : OSM_STYLE,
   center: [25.0, 61.2],
   zoom: 7
 });
 map.addControl(new maplibregl.NavigationControl(), "top-right");
-map.addControl(new maplibregl.AttributionControl({
-  compact: true,
-  customAttribution: "Lake ice: Syke / Copernicus (CC BY 4.0)" +
-    (NLS_API_KEY ? " | Base map: © Maanmittauslaitos (CC BY 4.0)" : "")
-}));
+
+let attrControl = null;
+function setAttribution() {
+  if (attrControl) map.removeControl(attrControl);
+  attrControl = new maplibregl.AttributionControl({
+    compact: true,
+    customAttribution: "Lake ice: Syke / Copernicus (CC BY 4.0)" +
+      (baseName === "nls" ? " | Base map: © Maanmittauslaitos (CC BY 4.0)" : "")
+  });
+  map.addControl(attrControl);
+}
+setAttribution();
+
+function updateTabs() {
+  document.getElementById("tabOsm").setAttribute("aria-pressed", String(baseName === "osm"));
+  document.getElementById("tabNls").setAttribute("aria-pressed", String(baseName === "nls"));
+  document.getElementById("tabNls").disabled = !NLS_STYLE;
+  document.getElementById("tabNls").title = NLS_STYLE ? "" : "Add the NLS API key to turn this on";
+}
+
+function setBase(name) {
+  if (name === baseName || (name === "nls" && !NLS_STYLE)) return;
+  baseName = name;
+  // diff:false reloads the whole style; the ice layer is added again on "style.load"
+  map.setStyle(name === "nls" ? NLS_STYLE : OSM_STYLE, { diff: false });
+  updateTabs();
+  setAttribution();
+}
 
 function iceTileUrl(date) {
   return SYKE_WMS + "?service=WMS&version=1.1.1&request=GetMap&layers=" + ICE_LAYER +
@@ -97,11 +135,17 @@ function setIce(date) {
     "If no colours appear, there is no data for this date.";
 }
 
+// Runs on the first load and every time the base map is switched
+map.on("style.load", () => setIce(currentDate));
+
 map.on("load", () => {
-  setIce(currentDate);
   document.getElementById("legendImg").src = SYKE_WMS +
     "?service=WMS&version=1.1.1&request=GetLegendGraphic&format=image/png&layer=" + ICE_LAYER;
 });
+
+updateTabs();
+document.getElementById("tabOsm").addEventListener("click", () => setBase("osm"));
+document.getElementById("tabNls").addEventListener("click", () => setBase("nls"));
 
 document.getElementById("date").addEventListener("change", e => {
   if (e.target.value) setIce(e.target.value);
