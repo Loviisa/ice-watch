@@ -27,7 +27,9 @@
   #caution { margin-top:10px; padding:8px; background:#fff3cd; border-left:4px solid #e0a800; border-radius:4px; font-size:13px; }
   #legend { bottom:28px; left:12px; max-width:290px; font-size:13px; }
   #legend img { display:block; margin-top:6px; max-width:100%; }
-  .badge { display:inline-block; background:#6b6b6b; color:#fff; font-size:11px; padding:1px 6px; border-radius:8px; margin-right:4px; }
+  .badge { display:inline-block; background:#6b6b6b; color:#fff; font-size:11px; padding:2px 6px; border-radius:8px; margin-right:4px; font-weight:600; }
+  .badge.verified { background:#1e7e34; }
+  .badge.disputed { background:#b3261e; }
   .pin { width:22px; height:22px; background:#888; border:3px dashed #fff; border-radius:50%; box-shadow:0 0 0 2px #555; cursor:pointer; }
   @media (max-width:600px) { #controls { max-width: calc(100% - 24px); } #legend { display:none; } }
 </style>
@@ -53,34 +55,35 @@
 <div id="legend" class="panel">
   <strong>Satellite ice classes</strong>
   <img id="legendImg" alt="Legend" onerror="this.style.display='none'">
-  <div style="margin-top:6px"><span class="badge">!</span>No colour means safe. There is no "safe" class.</div>
+  <div style="margin-top:6px"><span class="badge">!</span>No colour does NOT mean safe. There is no "safe" class.</div>
 </div>
 
 <script>
-// ---------------------------------------------------------------
-// 1) PASTE YOUR NLS (Maanmittauslaitos) API KEY BETWEEN THE QUOTES
-//    Leave empty to use the OpenStreetMap fallback map.
-// ---------------------------------------------------------------
 const NLS_API_KEY = "76aeca5e-492a-4b05-873d-b8c66a96d9f0";
 
 const SYKE_WMS = "https://geoserver2.ymparisto.fi/geoserver/eo/wms";
-const ICE_LAYER = "eo:EO_MR_VIIRS_LIE";          // Syke lake ice extent, VIIRS, 2024-
-const DEMO_DATE = "2025-03-01";                   // a date inside last winter's data
+const ICE_LAYER = "eo:EO_MR_VIIRS_LIE";
+const DEMO_DATE = "2025-03-01";
 
 function iso(d) { return d.toISOString().slice(0, 10); }
-function daysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); }
+function daysAgo(n) { const d = new Date(); d.setUTCDate(d.getUTCDate() - n); return iso(d); }
 
-// Base map style: NLS vector tiles if key given, otherwise OpenStreetMap
-let style, attribution;
+let style;
 if (NLS_API_KEY) {
   style = "https://avoin-karttakuva.maanmittauslaitos.fi/vectortiles/stylejson/v20/taustakartta.json" +
           "?TileMatrixSet=WGS84_Pseudo-Mercator&api-key=" + encodeURIComponent(NLS_API_KEY);
 } else {
   style = {
     version: 8,
-    sources: { osm: { type: "raster", tileSize: 256, maxzoom: 19,
-      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-      attribution: "© OpenStreetMap contributors" } },
+    sources: {
+      osm: {
+        type: "raster",
+        tileSize: 256,
+        maxzoom: 19,
+        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+        attribution: "© OpenStreetMap contributors"
+      }
+    },
     layers: [{ id: "osm", type: "raster", source: "osm" }]
   };
 }
@@ -88,7 +91,7 @@ if (NLS_API_KEY) {
 const map = new maplibregl.Map({
   container: "map",
   style: style,
-  center: [25.0, 61.2],   // southern Finland (one region for v1)
+  center: [25.0, 61.2],
   zoom: 7
 });
 map.addControl(new maplibregl.NavigationControl(), "top-right");
@@ -113,7 +116,6 @@ function setIce(date) {
   if (map.getSource("ice")) map.removeSource("ice");
   map.addSource("ice", { type: "raster", tileSize: 256, tiles: [iceTileUrl(date)] });
   map.addLayer({ id: "ice", type: "raster", source: "ice", paint: { "raster-opacity": 0.75 } });
-  // keep the mock pin on top if present
   document.getElementById("stamp").innerHTML =
     "<strong>Data date:</strong> " + date +
     "<br>Satellite pictures can be days old and clouds can hide the ice. " +
@@ -126,23 +128,67 @@ map.on("load", () => {
     "?service=WMS&version=1.1.1&request=GetLegendGraphic&format=image/png&layer=" + ICE_LAYER;
 });
 
-document.getElementById("date").addEventListener("change", e => { if (e.target.value) setIce(e.target.value); });
+document.getElementById("date").addEventListener("change", e => {
+  if (e.target.value) setIce(e.target.value);
+});
 document.getElementById("demoBtn").addEventListener("click", () => setIce(DEMO_DATE));
 document.getElementById("prevBtn").addEventListener("click", () => {
-  const d = new Date(currentDate); d.setDate(d.getDate() - 7); setIce(iso(d));
+  const d = new Date(currentDate + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() - 7);
+  setIce(iso(d));
 });
 
-// Mock user report (UNVERIFIED) - placeholder for the real feature
+// Interactive mock user report
+const mockReport = {
+  thickness: 8,
+  posted: "2 days ago",
+  confirms: 1,
+  disputes: 0
+};
+
+function getReportHtml() {
+  let badgeClass = "badge";
+  let badgeText = "UNVERIFIED";
+  if (mockReport.disputes > mockReport.confirms) {
+    badgeClass = "badge disputed";
+    badgeText = "DISPUTED";
+  } else if (mockReport.confirms >= 3) {
+    badgeClass = "badge verified";
+    badgeText = "COMMUNITY VERIFIED";
+  }
+
+  return `
+    <div>
+      <span class="${badgeClass}">${badgeText}</span> <strong>User report</strong><br>
+      Thickness: ~${mockReport.thickness} cm (measured with ice pick)<br>
+      Posted: ${mockReport.posted} | Confirms: <strong>${mockReport.confirms}</strong>, Disputes: <strong>${mockReport.disputes}</strong><br>
+      <em>Unconfirmed. Not checked by authorities. Do not rely on it.</em><br>
+      <div style="margin-top:6px;">
+        <button type="button" id="confirmBtn">Confirm (+1)</button>
+        <button type="button" id="disputeBtn">Dispute (+1)</button>
+      </div>
+    </div>
+  `;
+}
+
 const pinEl = document.createElement("div");
 pinEl.className = "pin";
+const mockPopup = new maplibregl.Popup({ offset: 14 }).setHTML(getReportHtml());
+
+mockPopup.on("open", () => {
+  const el = mockPopup.getElement();
+  const cBtn = el.querySelector("#confirmBtn");
+  const dBtn = el.querySelector("#disputeBtn");
+  if (cBtn) cBtn.onclick = () => { mockReport.confirms++; mockPopup.setHTML(getReportHtml()); };
+  if (dBtn) dBtn.onclick = () => { mockReport.disputes++; mockPopup.setHTML(getReportHtml()); };
+});
+
 new maplibregl.Marker({ element: pinEl })
   .setLngLat([25.65, 61.0])
-  .setPopup(new maplibregl.Popup({ offset: 14 }).setHTML(
-    '<span class="badge">UNVERIFIED</span> <strong>Mock user report</strong><br>' +
-    'Thickness: ~8 cm (measured with ice pick)<br>Posted: 2 days ago<br>' +
-    '<em>Unconfirmed. Not checked by anyone. Do not rely on it.</em><br>' +
-    '<button type="button">Confirm</button> <button type="button">Dispute</button>'))
+  .setPopup(mockPopup)
   .addTo(map);
 </script>
+
+<script src="./icedata.js"></script>
 </body>
 </html>
