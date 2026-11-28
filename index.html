@@ -24,6 +24,9 @@
   #controls input[type=date] { font-size:15px; padding:4px 6px; width:100%; }
   #controls button { margin-top:8px; font-size:14px; padding:6px 10px; cursor:pointer; }
   #stamp { margin-top:8px; font-size:13px; }
+  #iceObservationStatus { margin-top:8px; font-size:12px; }
+  #iceObservationSource { font-size:12px; }
+  #iceObservationSource a { color:#0756a3; }
   #caution { margin-top:10px; padding:8px; background:#fff3cd; border-left:4px solid #e0a800; border-radius:4px; font-size:13px; }
   #legend { bottom:28px; left:12px; max-width:290px; font-size:13px; }
   #legend img { display:block; margin-top:6px; max-width:100%; }
@@ -45,6 +48,11 @@
   <button id="demoBtn" type="button">Jump to last winter (demo)</button>
   <button id="prevBtn" type="button">Show 7 days earlier</button>
   <div id="stamp"></div>
+  <div id="iceObservationStatus" role="status" aria-live="polite">Loading recent SYKE lake-ice measurements…</div>
+  <div id="iceObservationSource">
+    Source: <a href="https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/" target="_blank" rel="noopener noreferrer">SYKE Hydrology API</a>.
+    Measurements describe the station only, not nearby ice safety.
+  </div>
   <div id="caution">
     <strong>Be extra careful:</strong> open water means no ice. Areas that look different
     from the earlier date may have changing ice. Use the "7 days earlier" button to compare.
@@ -97,7 +105,7 @@ const map = new maplibregl.Map({
 map.addControl(new maplibregl.NavigationControl(), "top-right");
 map.addControl(new maplibregl.AttributionControl({
   compact: true,
-  customAttribution: "Lake ice: Syke / Copernicus (CC BY 4.0)" +
+customAttribution: "Lake ice imagery: Syke / Copernicus (CC BY 4.0) | Ice measurements: SYKE Hydrology" +
     (NLS_API_KEY ? " | Base map: © Maanmittauslaitos (CC BY 4.0)" : "")
 }));
 
