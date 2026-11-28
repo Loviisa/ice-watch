@@ -24,6 +24,9 @@
   #controls input[type=date] { font-size:15px; padding:4px 6px; width:100%; }
   #controls button { margin-top:8px; font-size:14px; padding:6px 10px; cursor:pointer; }
   #stamp { margin-top:8px; font-size:13px; }
+  #fmiIce { margin-top:12px; padding-top:10px; border-top:1px solid #d5dce0; }
+  #fmiIce a { display:inline-block; margin-top:6px; color:#0756a3; font-weight:600; }
+  #fmiIce p { margin:6px 0 0; font-size:13px; }
   #caution { margin-top:10px; padding:8px; background:#fff3cd; border-left:4px solid #e0a800; border-radius:4px; font-size:13px; }
   #legend { bottom:28px; left:12px; max-width:290px; font-size:13px; }
   #legend img { display:block; margin-top:6px; max-width:100%; }
@@ -45,6 +48,14 @@
   <button id="demoBtn" type="button">Jump to last winter (demo)</button>
   <button id="prevBtn" type="button">Show 7 days earlier</button>
   <div id="stamp"></div>
+  <section id="fmiIce" aria-labelledby="fmiIceTitle">
+    <strong id="fmiIceTitle">Baltic Sea ice conditions · FMI</strong>
+    <p>View the Finnish Meteorological Institute's latest sea-ice chart and extent.</p>
+    <a href="https://en.ilmatieteenlaitos.fi/ice-conditions" target="_blank" rel="noopener noreferrer">
+      Open current FMI ice chart
+    </a>
+    <p>This chart covers Baltic Sea ice, not lake-ice thickness. Published weekly, and daily during the ice season.</p>
+  </section>
   <div id="caution">
     <strong>Be extra careful:</strong> open water means no ice. Areas that look different
     from the earlier date may have changing ice. Use the "7 days earlier" button to compare.
