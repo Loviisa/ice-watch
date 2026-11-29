@@ -23,16 +23,16 @@
       <button id="tabOsm" type="button" aria-pressed="false">OpenStreetMap</button>
       <button id="tabNls" type="button" aria-pressed="false">Finnish map (NLS)</button>
     </div>
-    <label for="date">Satellite date</label>
+    <label for="date">Measurement date</label>
     <input type="date" id="date">
     <button id="demoBtn" type="button">Jump to last winter (demo)</button>
     <button id="prevBtn" type="button">Show 7 days earlier</button>
+    <button id="waterFillBtn" type="button" aria-pressed="false">Fill lakes &amp; rivers by ice</button>
+
     <div id="stamp"></div>
     <div id="sykeSyncDate"></div>
     <div id="caution">
-      <strong>Be extra careful:</strong> open water means no ice. Areas that look different
-      from the earlier date may have changing ice. Use the "7 days earlier" button to compare.
-      Satellites cannot measure ice thickness.
+      <strong>Be extra careful:</strong> white water fill indicates measured ice at nearby stations (not safe ice); dark water indicates open water / no ice.
     </div>
     <details id="legend">
       <summary>Satellite ice classes</summary>
@@ -79,19 +79,19 @@
   </section>
 </div>
 
+<div id="legend" class="panel">
+  <strong>Satellite ice classes</strong>
+  <img id="legendImg" alt="Legend" onerror="this.style.display='none'">
+  <div style="margin-top:6px"><span class="badge">!</span>No colour does NOT mean safe. There is no "safe" class.</div>
+</div>
+
 <script>
 const NLS_API_KEY = "76aeca5e-492a-4b05-873d-b8c66a96d9f0";
-
-const SYKE_WMS = "https://geoserver2.ymparisto.fi/geoserver/eo/wms";
-const ICE_LAYER = "eo:EO_MR_VIIRS_LIE";
 const DEMO_DATE = "2025-04-04";
 
 function iso(d) { return d.toISOString().slice(0, 10); }
 function daysAgo(n) { const d = new Date(); d.setUTCDate(d.getUTCDate() - n); return iso(d); }
 
-// Two base maps the user can switch between with the tabs:
-//  "osm" = OpenStreetMap (always works), "nls" = Finnish National Land Survey (needs the key)
-// The Syke ice layer is drawn on top of whichever one is chosen.
 const OSM_STYLE = {
   version: 8,
   sources: {
@@ -124,7 +124,7 @@ function setAttribution() {
   if (attrControl) map.removeControl(attrControl);
   attrControl = new maplibregl.AttributionControl({
     compact: true,
-    customAttribution: "Lake ice: Syke / Copernicus (CC BY 4.0)" +
+    customAttribution: "Station data: SYKE / Open-Meteo" +
       (baseName === "nls" ? " | Base map: © Maanmittauslaitos (CC BY 4.0)" : "")
   });
   map.addControl(attrControl);
@@ -135,46 +135,25 @@ function updateTabs() {
   document.getElementById("tabOsm").setAttribute("aria-pressed", String(baseName === "osm"));
   document.getElementById("tabNls").setAttribute("aria-pressed", String(baseName === "nls"));
   document.getElementById("tabNls").disabled = !NLS_STYLE;
-  document.getElementById("tabNls").title = NLS_STYLE ? "" : "Add the NLS API key to turn this on";
 }
 
 function setBase(name) {
   if (name === baseName || (name === "nls" && !NLS_STYLE)) return;
   baseName = name;
-  // diff:false reloads the whole style; the ice layer is added again on "style.load"
   map.setStyle(name === "nls" ? NLS_STYLE : OSM_STYLE, { diff: false });
   updateTabs();
   setAttribution();
 }
 
-function iceTileUrl(date) {
-  return SYKE_WMS + "?service=WMS&version=1.1.1&request=GetMap&layers=" + ICE_LAYER +
-    "&styles=&format=image/png&transparent=true&width=256&height=256&srs=EPSG:3857" +
-    "&bbox={bbox-epsg-3857}&time=" + date;
-}
-
 let currentDate = daysAgo(2);
 
-function setIce(date) {
+function setDateDisplay(date) {
   currentDate = date;
   document.getElementById("date").value = date;
-  if (map.getLayer("ice")) map.removeLayer("ice");
-  if (map.getSource("ice")) map.removeSource("ice");
-  map.addSource("ice", { type: "raster", tileSize: 256, tiles: [iceTileUrl(date)] });
-  map.addLayer({ id: "ice", type: "raster", source: "ice", paint: { "raster-opacity": 0.75 } });
-  document.getElementById("stamp").innerHTML =
-    "<strong>Data date:</strong> " + date +
-    "<br>Satellite pictures can be days old and clouds can hide the ice. " +
-    "If no colours appear, there is no data for this date.";
+  document.getElementById("stamp").innerHTML = "<strong>Selected date:</strong> " + date;
 }
 
-// Runs on the first load and every time the base map is switched
-map.on("style.load", () => setIce(currentDate));
-
-map.on("load", () => {
-  document.getElementById("legendImg").src = SYKE_WMS +
-    "?service=WMS&version=1.1.1&request=GetLegendGraphic&format=image/png&layer=" + ICE_LAYER;
-});
+map.on("style.load", () => setDateDisplay(currentDate));
 
 updateTabs();
 document.getElementById("tabOsm").addEventListener("click", () => setBase("osm"));
@@ -184,7 +163,6 @@ function showAppTab(tabName) {
   const isMapTab = tabName === "map";
   document.getElementById("mapPanel").hidden = !isMapTab;
   document.getElementById("locationPanel").hidden = isMapTab;
-  document.getElementById("legend").hidden = !isMapTab;
   document.getElementById("mapTab").setAttribute("aria-selected", String(isMapTab));
   document.getElementById("locationTab").setAttribute("aria-selected", String(!isMapTab));
   document.getElementById("mapTab").tabIndex = isMapTab ? 0 : -1;
@@ -204,13 +182,13 @@ document.getElementById("appTabs").addEventListener("keydown", event => {
 });
 
 document.getElementById("date").addEventListener("change", e => {
-  if (e.target.value) setIce(e.target.value);
+  if (e.target.value) setDateDisplay(e.target.value);
 });
-document.getElementById("demoBtn").addEventListener("click", () => setIce(DEMO_DATE));
+document.getElementById("demoBtn").addEventListener("click", () => setDateDisplay(DEMO_DATE));
 document.getElementById("prevBtn").addEventListener("click", () => {
   const d = new Date(currentDate + "T00:00:00Z");
   d.setUTCDate(d.getUTCDate() - 7);
-  setIce(iso(d));
+  setDateDisplay(iso(d));
 });
 
 let locationWatchId = null;

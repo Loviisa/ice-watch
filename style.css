@@ -279,12 +279,10 @@ button, input { font: inherit; }
   flex-shrink: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
 }
-.ice-pin-none { background: #53665e; }
-.ice-pin-thin { background: #a94737; }
-.ice-pin-medium { background: #a8762c; }
-.ice-pin-thick { background: #315d4a; }
 
+<<<<<<< HEAD
 @media (max-width: 600px) {
   #controls {
     top: 10px;
@@ -295,3 +293,9 @@ button, input { font: inherit; }
     padding: 14px;
   }
 }
+=======
+.ice-pin-none { background: #334155; }
+.ice-pin-thin { background: #b91c1c; }
+.ice-pin-medium { background: #d97706; }
+.ice-pin-thick { background: #1d4ed8; }
+>>>>>>> f7c8e70c7f95e15448d5f2f7e89ab025dee86e17
