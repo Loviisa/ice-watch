@@ -347,7 +347,7 @@ function renderMockIceUsers(selectedDateStr) {
     button.hidden = !demoButtonClicked || !demoDate;
     button.disabled = !demoDate;
     button.setAttribute("aria-pressed", String(showMockUsers));
-    button.textContent = showMockUsers ? "Hide other users" : "Show other users";
+    button.textContent = showMockUsers ? "Hide other users on map" : "Show other users on map";
   }
   if (status) {
     status.hidden = !demoButtonClicked || !demoDate;
