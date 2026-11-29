@@ -10,7 +10,7 @@
 </head>
 <body>
 
-<div id="warning">This map cannot tell you ice is safe. Never rely on it alone. Check the ice yourself and never go alone.</div>
+<div id="warning">Map ice data is not a safety guarantee. Check local conditions and never go alone.</div>
 <div id="map"></div>
 
 <div id="controls" class="panel">
@@ -31,10 +31,15 @@
     <button id="waterFillBtn" type="button" aria-pressed="false">Fill lakes &amp; rivers by ice</button>
 
     <div id="stamp"></div>
-    <div id="sykeSyncDate" style="margin-top:6px; font-size:12px; color:#334155;"></div>
+    <div id="sykeSyncDate"></div>
     <div id="caution">
       <strong>Be extra careful:</strong> white water fill indicates measured ice at nearby stations (not safe ice); dark water indicates open water / no ice.
     </div>
+    <details id="legend">
+      <summary>Satellite ice classes</summary>
+      <img id="legendImg" alt="Legend" onerror="this.style.display='none'">
+      <div class="legend-note"><span class="badge">!</span>No colour does NOT mean safe. There is no "safe" class.</div>
+    </details>
   </section>
 
   <section id="locationPanel" role="tabpanel" aria-labelledby="locationTab" hidden>
@@ -64,16 +69,22 @@
       <strong>Rescue location sharing</strong>
       <span class="badge">DEMO · LOCAL ONLY</span>
       <p>This is not an emergency alert. It starts demo tracking; no location is sent to responders because no API is connected.</p>
-      <button id="rescueShareButton" class="rescue-share-button" type="button" aria-pressed="false">Start live location sharing</button>
+      <button id="rescueShareButton" class="rescue-share-button" type="button" aria-pressed="false">Share my location</button>
+      <button id="rescueStopButton" class="rescue-stop-button" type="button" hidden>Stop sharing</button>
       <div id="rescueShareStatus" class="location-status" role="status" aria-live="polite">Not active. Nothing is being sent.</div>
+      <div id="rescue112Notice" class="rescue-112-notice" role="alert" hidden>
+        <strong>Demo only:</strong> no call or location report is sent to 112. If you need emergency help, call 112 directly.
+        <button id="dismiss112Notice" type="button">Dismiss</button>
+      </div>
     </div>
   </section>
 </div>
 
-<a id="emergency112" href="tel:112" aria-label="Call Finnish emergency number 112">
-  <span class="sos-icon" aria-hidden="true">📞</span>
-  <span>Emergency 112</span>
-</a>
+<div id="legend" class="panel">
+  <strong>Satellite ice classes</strong>
+  <img id="legendImg" alt="Legend" onerror="this.style.display='none'">
+  <div style="margin-top:6px"><span class="badge">!</span>No colour does NOT mean safe. There is no "safe" class.</div>
+</div>
 
 <script>
 const NLS_API_KEY = "76aeca5e-492a-4b05-873d-b8c66a96d9f0";
@@ -192,7 +203,9 @@ const communityToggle = document.getElementById("communityToggle");
 const locationStatus = document.getElementById("locationStatus");
 const communityStatus = document.getElementById("communityStatus");
 const rescueShareButton = document.getElementById("rescueShareButton");
+const rescueStopButton = document.getElementById("rescueStopButton");
 const rescueShareStatus = document.getElementById("rescueShareStatus");
+const rescue112Notice = document.getElementById("rescue112Notice");
 
 function stopLocationSharing(statusMessage) {
   if (locationWatchId !== null) {
@@ -201,9 +214,6 @@ function stopLocationSharing(statusMessage) {
   }
   locationToggle.checked = false;
   rescueShareActive = false;
-  rescueShareButton.textContent = "Start live location sharing";
-  rescueShareButton.setAttribute("aria-pressed", "false");
-  rescueShareStatus.textContent = "Not active. Nothing is being sent.";
   if (myLocationMarker) {
     myLocationMarker.remove();
     myLocationMarker = null;
@@ -215,6 +225,8 @@ function stopLocationSharing(statusMessage) {
   communityToggle.checked = false;
   communityToggle.disabled = true;
   communityStatus.textContent = "Community sharing is off.";
+  rescue112Notice.hidden = true;
+  updateRescueShareButton();
   locationStatus.textContent = statusMessage;
 }
 
@@ -242,12 +254,19 @@ function updateMyLocationMarker() {
 }
 
 function updateRescueShareButton() {
-  rescueShareButton.textContent = rescueShareActive
-    ? "Stop live location sharing"
-    : "Start live location sharing";
+  if (!rescueShareActive) {
+    rescueShareButton.textContent = "Share my location";
+  } else {
+    rescueShareButton.textContent = hasCurrentLocation ? "Inform 112" : "Getting location…";
+  }
+  rescueShareButton.disabled = rescueShareActive && !hasCurrentLocation;
+  rescueShareButton.classList.toggle("is-emergency", rescueShareActive && hasCurrentLocation);
   rescueShareButton.setAttribute("aria-pressed", String(rescueShareActive));
+  rescueStopButton.hidden = !rescueShareActive;
   rescueShareStatus.textContent = rescueShareActive
-    ? "Demo only: no location is sent to responders. Map providers may receive tile requests for the area shown."
+    ? hasCurrentLocation
+      ? "Location tracking is active. No location is sent to responders in this demo."
+      : "Waiting for location permission or a GPS fix…"
     : "Not active. Nothing is being sent.";
 }
 
@@ -273,6 +292,7 @@ function enableLocationSharing() {
       lastCoordinates = { latitude, longitude };
       updateMyLocationMarker();
       hasCurrentLocation = true;
+      updateRescueShareButton();
       onIceToggle.disabled = !locationToggle.checked;
       communityToggle.disabled = !locationToggle.checked || !onIceToggle.checked;
       locationStatus.textContent = locationToggle.checked
@@ -311,13 +331,29 @@ locationToggle.addEventListener("change", () => {
 });
 
 rescueShareButton.addEventListener("click", () => {
-  rescueShareActive = !rescueShareActive;
-  updateRescueShareButton();
   if (rescueShareActive) {
-    enableLocationSharing();
-  } else if (!locationToggle.checked) {
-    stopLocationSharing("Location is off.");
+    rescue112Notice.hidden = false;
+    return;
   }
+  rescueShareActive = true;
+  rescue112Notice.hidden = true;
+  updateRescueShareButton();
+  enableLocationSharing();
+});
+
+rescueStopButton.addEventListener("click", () => {
+  rescueShareActive = false;
+  rescue112Notice.hidden = true;
+  updateRescueShareButton();
+  if (!locationToggle.checked) {
+    stopLocationSharing("Location is off.");
+  } else {
+    locationStatus.textContent = "Your location is shown on the map.";
+  }
+});
+
+document.getElementById("dismiss112Notice").addEventListener("click", () => {
+  rescue112Notice.hidden = true;
 });
 
 onIceToggle.addEventListener("change", () => {
