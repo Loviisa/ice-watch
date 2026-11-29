@@ -1,4 +1,5 @@
 import json
+import math
 import ssl
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -58,6 +59,87 @@ STATIONS = [
 ]
 
 
+def _apply_forecast_to_point(pt: dict, daily: dict) -> None:
+    t_max_list = daily.get("temperature_2m_max", [])
+    t_min_list = daily.get("temperature_2m_min", [])
+    wind_list = daily.get("wind_speed_10m_max", [])
+
+    fdd = 0.0  # Freezing degree days
+    tdd = 0.0  # Thawing degree days
+    valid_winds = [w for w in wind_list if w is not None]
+    avg_wind = sum(valid_winds) / len(valid_winds) if valid_winds else 0.0
+
+    for tmax, tmin in zip(t_max_list, t_min_list):
+        if tmax is None or tmin is None:
+            continue
+        t_avg = (tmax + tmin) / 2.0
+        if t_avg < 0:
+            fdd += abs(t_avg)
+        else:
+            tdd += t_avg
+
+    current_ice = pt.get("clear_ice_cm", 0) or 0
+
+    if current_ice == 0:
+        if fdd >= 18 and avg_wind < 25:
+            trend = "freezing_likely"
+            delta_cm = round(1.8 * math.sqrt(fdd), 1)
+            summary = f"Freezing expected (~{delta_cm} cm new ice possible in sheltered bays)"
+        elif fdd > 5:
+            trend = "thin_crust_possible"
+            summary = f"Light frost (FDD {fdd:.1f}): thin fragile crust possible, open water remains"
+        else:
+            trend = "no_ice"
+            summary = f"Too warm for ice formation (FDD {fdd:.1f}, TDD {tdd:.1f})"
+    else:
+        if tdd > fdd and tdd >= 4:
+            melt_cm = round(0.5 * tdd, 1)
+            trend = "melting"
+            summary = f"Melting / weakening trend (~-{melt_cm} cm over 7d, TDD {tdd:.1f})"
+        elif fdd > tdd + 5:
+            grow_cm = round(1.8 * (math.sqrt(fdd + 10) - math.sqrt(10)), 1)
+            trend = "growing"
+            summary = f"Ice growth trend (~+{grow_cm} cm over 7d, FDD {fdd:.1f})"
+        else:
+            trend = "stable"
+            summary = f"Stable temperature conditions (FDD {fdd:.1f}, TDD {tdd:.1f})"
+
+    pt["forecast_trend"] = trend
+    pt["forecast_summary"] = summary
+    pt["forecast_fdd_7d"] = round(fdd, 1)
+    pt["forecast_tdd_7d"] = round(tdd, 1)
+
+
+def fetch_weather_forecasts(points: list, batch_size: int = 10) -> None:
+    """Fetch 7-day weather forecast from Open-Meteo in batches and compute ice trend."""
+    if not points:
+        return
+
+    for start in range(0, len(points), batch_size):
+        batch = points[start:start + batch_size]
+        lats = ",".join(str(p["lat"]) for p in batch)
+        lons = ",".join(str(p["lon"]) for p in batch)
+        url = (
+            f"https://api.open-meteo.com/v1/forecast"
+            f"?latitude={lats}&longitude={lons}"
+            f"&daily=temperature_2m_max,temperature_2m_min,wind_speed_10m_max"
+            f"&forecast_days=7&timezone=Europe%2FHelsinki"
+        )
+        try:
+            req = urllib.request.Request(url, headers={"Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=25, context=SSL_CTX) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+
+            results = data if isinstance(data, list) else [data]
+            for pt, res in zip(batch, results):
+                _apply_forecast_to_point(pt, res.get("daily", {}))
+        except Exception as e:
+            print(f"Open-Meteo batch warning ({start}..{start + len(batch)}): {e}")
+            for pt in batch:
+                pt.setdefault("forecast_trend", "unavailable")
+                pt.setdefault("forecast_summary", "Forecast temporarily unavailable")
+
+
 def get_latest_syke_wms_date() -> str:
     url = "https://geoserver2.ymparisto.fi/geoserver/eo/wms?service=WMS&version=1.3.0&request=GetCapabilities"
     try:
@@ -105,6 +187,9 @@ def main():
             "source": "SYKE EO_MR_VIIRS_LIE + historical records"
         })
 
+    print("Fetching 7-day weather forecasts from Open-Meteo...")
+    fetch_weather_forecasts(points)
+
     output = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "latest_syke_satellite_date": syke_date,
@@ -120,4 +205,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    

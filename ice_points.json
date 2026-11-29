@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T16:51:57.626594+00:00",
-  "latest_syke_satellite_date": "2026-11-28",
+  "generated_at": "2026-11-29T08:21:19.202640+00:00",
+  "latest_syke_satellite_date": "2026-11-29",
   "total_points": 46,
   "points": [
     {
@@ -9,7 +9,7 @@
       "lat": 68.85,
       "lon": 28.32,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -28,11 +28,15 @@
           "ice_cm": 70
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "freezing_likely",
+      "forecast_summary": "Freezing expected (~7.9 cm new ice possible in sheltered bays)",
+      "forecast_fdd_7d": 19.5,
+      "forecast_tdd_7d": 1.1
     },
     {
       "station_id": 2,
@@ -40,7 +44,7 @@
       "lat": 69.15,
       "lon": 27.25,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -59,11 +63,15 @@
           "ice_cm": 74
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "freezing_likely",
+      "forecast_summary": "Freezing expected (~9.3 cm new ice possible in sheltered bays)",
+      "forecast_fdd_7d": 26.9,
+      "forecast_tdd_7d": 1.6
     },
     {
       "station_id": 3,
@@ -71,7 +79,7 @@
       "lat": 69.03,
       "lon": 27.02,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -90,11 +98,15 @@
           "ice_cm": 67
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "freezing_likely",
+      "forecast_summary": "Freezing expected (~7.7 cm new ice possible in sheltered bays)",
+      "forecast_fdd_7d": 18.4,
+      "forecast_tdd_7d": 1.5
     },
     {
       "station_id": 4,
@@ -102,7 +114,7 @@
       "lat": 68.88,
       "lon": 26.82,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -121,11 +133,15 @@
           "ice_cm": 65
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "freezing_likely",
+      "forecast_summary": "Freezing expected (~7.9 cm new ice possible in sheltered bays)",
+      "forecast_fdd_7d": 19.4,
+      "forecast_tdd_7d": 2.0
     },
     {
       "station_id": 5,
@@ -133,7 +149,7 @@
       "lat": 66.55,
       "lon": 27.43,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -152,11 +168,15 @@
           "ice_cm": 60
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "thin_crust_possible",
+      "forecast_summary": "Light frost (FDD 15.5): thin fragile crust possible, open water remains",
+      "forecast_fdd_7d": 15.5,
+      "forecast_tdd_7d": 1.8
     },
     {
       "station_id": 6,
@@ -164,7 +184,7 @@
       "lat": 67.42,
       "lon": 26.58,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -183,11 +203,15 @@
           "ice_cm": 63
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "freezing_likely",
+      "forecast_summary": "Freezing expected (~8.3 cm new ice possible in sheltered bays)",
+      "forecast_fdd_7d": 21.3,
+      "forecast_tdd_7d": 2.0
     },
     {
       "station_id": 7,
@@ -195,7 +219,7 @@
       "lat": 67.82,
       "lon": 27.75,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -214,11 +238,15 @@
           "ice_cm": 68
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "freezing_likely",
+      "forecast_summary": "Freezing expected (~9.9 cm new ice possible in sheltered bays)",
+      "forecast_fdd_7d": 30.1,
+      "forecast_tdd_7d": 1.0
     },
     {
       "station_id": 8,
@@ -226,7 +254,7 @@
       "lat": 67.95,
       "lon": 26.78,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -245,11 +273,15 @@
           "ice_cm": 67
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "freezing_likely",
+      "forecast_summary": "Freezing expected (~9.2 cm new ice possible in sheltered bays)",
+      "forecast_fdd_7d": 26.1,
+      "forecast_tdd_7d": 1.5
     },
     {
       "station_id": 9,
@@ -257,7 +289,7 @@
       "lat": 64.33,
       "lon": 27.1,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -276,11 +308,15 @@
           "ice_cm": 52
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 2.2, TDD 2.9)",
+      "forecast_fdd_7d": 2.2,
+      "forecast_tdd_7d": 2.9
     },
     {
       "station_id": 10,
@@ -288,7 +324,7 @@
       "lat": 64.28,
       "lon": 27.68,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -307,11 +343,15 @@
           "ice_cm": 51
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 3.3, TDD 2.6)",
+      "forecast_fdd_7d": 3.3,
+      "forecast_tdd_7d": 2.6
     },
     {
       "station_id": 11,
@@ -319,7 +359,7 @@
       "lat": 65.0,
       "lon": 28.95,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -338,11 +378,15 @@
           "ice_cm": 56
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "thin_crust_possible",
+      "forecast_summary": "Light frost (FDD 9.9): thin fragile crust possible, open water remains",
+      "forecast_fdd_7d": 9.9,
+      "forecast_tdd_7d": 0.8
     },
     {
       "station_id": 12,
@@ -350,7 +394,7 @@
       "lat": 64.15,
       "lon": 29.55,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -369,11 +413,15 @@
           "ice_cm": 54
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "thin_crust_possible",
+      "forecast_summary": "Light frost (FDD 7.0): thin fragile crust possible, open water remains",
+      "forecast_fdd_7d": 7.0,
+      "forecast_tdd_7d": 1.5
     },
     {
       "station_id": 13,
@@ -381,7 +429,7 @@
       "lat": 63.52,
       "lon": 29.15,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -400,11 +448,15 @@
           "ice_cm": 49
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 4.8, TDD 2.3)",
+      "forecast_fdd_7d": 4.8,
+      "forecast_tdd_7d": 2.3
     },
     {
       "station_id": 14,
@@ -412,7 +464,7 @@
       "lat": 63.32,
       "lon": 30.02,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -431,11 +483,15 @@
           "ice_cm": 48
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 3.3, TDD 2.4)",
+      "forecast_fdd_7d": 3.3,
+      "forecast_tdd_7d": 2.4
     },
     {
       "station_id": 15,
@@ -443,7 +499,7 @@
       "lat": 62.92,
       "lon": 30.72,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -462,11 +518,15 @@
           "ice_cm": 47
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 5.0, TDD 2.9)",
+      "forecast_fdd_7d": 5.0,
+      "forecast_tdd_7d": 2.9
     },
     {
       "station_id": 16,
@@ -474,7 +534,7 @@
       "lat": 62.9,
       "lon": 27.68,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -493,11 +553,15 @@
           "ice_cm": 43
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 1.9, TDD 3.8)",
+      "forecast_fdd_7d": 1.9,
+      "forecast_tdd_7d": 3.8
     },
     {
       "station_id": 17,
@@ -505,7 +569,7 @@
       "lat": 62.95,
       "lon": 28.48,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -524,11 +588,15 @@
           "ice_cm": 44
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 4.0, TDD 2.8)",
+      "forecast_fdd_7d": 4.0,
+      "forecast_tdd_7d": 2.8
     },
     {
       "station_id": 18,
@@ -536,7 +604,7 @@
       "lat": 62.05,
       "lon": 28.55,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -555,11 +623,15 @@
           "ice_cm": 39
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 1.2, TDD 6.3)",
+      "forecast_fdd_7d": 1.2,
+      "forecast_tdd_7d": 6.3
     },
     {
       "station_id": 19,
@@ -567,7 +639,7 @@
       "lat": 61.88,
       "lon": 28.88,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -586,11 +658,15 @@
           "ice_cm": 38
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 1.5, TDD 6.0)",
+      "forecast_fdd_7d": 1.5,
+      "forecast_tdd_7d": 6.0
     },
     {
       "station_id": 20,
@@ -598,7 +674,7 @@
       "lat": 61.92,
       "lon": 29.52,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -617,11 +693,15 @@
           "ice_cm": 40
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 2.1, TDD 5.2)",
+      "forecast_fdd_7d": 2.1,
+      "forecast_tdd_7d": 5.2
     },
     {
       "station_id": 21,
@@ -629,7 +709,7 @@
       "lat": 61.06,
       "lon": 28.18,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -648,11 +728,15 @@
           "ice_cm": 34
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 1.4, TDD 8.4)",
+      "forecast_fdd_7d": 1.4,
+      "forecast_tdd_7d": 8.4
     },
     {
       "station_id": 22,
@@ -660,7 +744,7 @@
       "lat": 61.52,
       "lon": 28.18,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -679,11 +763,15 @@
           "ice_cm": 35
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.8, TDD 7.4)",
+      "forecast_fdd_7d": 0.8,
+      "forecast_tdd_7d": 7.4
     },
     {
       "station_id": 23,
@@ -691,7 +779,7 @@
       "lat": 62.22,
       "lon": 25.82,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -710,11 +798,15 @@
           "ice_cm": 41
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.8, TDD 7.1)",
+      "forecast_fdd_7d": 0.8,
+      "forecast_tdd_7d": 7.1
     },
     {
       "station_id": 24,
@@ -722,7 +814,7 @@
       "lat": 61.48,
       "lon": 25.48,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -741,11 +833,15 @@
           "ice_cm": 35
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 15.1)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 15.1
     },
     {
       "station_id": 25,
@@ -753,7 +849,7 @@
       "lat": 61.17,
       "lon": 25.55,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -772,11 +868,15 @@
           "ice_cm": 33
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 12.3)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 12.3
     },
     {
       "station_id": 26,
@@ -784,7 +884,7 @@
       "lat": 63.08,
       "lon": 25.85,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -803,11 +903,15 @@
           "ice_cm": 45
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 1.2, TDD 3.9)",
+      "forecast_fdd_7d": 1.2,
+      "forecast_tdd_7d": 3.9
     },
     {
       "station_id": 27,
@@ -815,7 +919,7 @@
       "lat": 63.02,
       "lon": 25.25,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -834,11 +938,15 @@
           "ice_cm": 44
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.8, TDD 5.2)",
+      "forecast_fdd_7d": 0.8,
+      "forecast_tdd_7d": 5.2
     },
     {
       "station_id": 28,
@@ -846,7 +954,7 @@
       "lat": 61.55,
       "lon": 23.73,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -865,11 +973,15 @@
           "ice_cm": 35
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 13.7)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 13.7
     },
     {
       "station_id": 29,
@@ -877,7 +989,7 @@
       "lat": 61.44,
       "lon": 23.58,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -896,11 +1008,15 @@
           "ice_cm": 34
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 11.6)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 11.6
     },
     {
       "station_id": 30,
@@ -908,7 +1024,7 @@
       "lat": 61.34,
       "lon": 22.92,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -927,11 +1043,15 @@
           "ice_cm": 32
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 13.3)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 13.3
     },
     {
       "station_id": 31,
@@ -939,7 +1059,7 @@
       "lat": 61.26,
       "lon": 24.03,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -958,11 +1078,15 @@
           "ice_cm": 33
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 12.9)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 12.9
     },
     {
       "station_id": 32,
@@ -970,7 +1094,7 @@
       "lat": 61.45,
       "lon": 24.08,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -989,11 +1113,15 @@
           "ice_cm": 34
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 11.0)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 11.0
     },
     {
       "station_id": 33,
@@ -1001,7 +1129,7 @@
       "lat": 61.03,
       "lon": 25.6,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1020,11 +1148,15 @@
           "ice_cm": 31
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 11.8)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 11.8
     },
     {
       "station_id": 34,
@@ -1032,7 +1164,7 @@
       "lat": 61.12,
       "lon": 26.25,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1051,11 +1183,15 @@
           "ice_cm": 31
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.1, TDD 10.4)",
+      "forecast_fdd_7d": 0.1,
+      "forecast_tdd_7d": 10.4
     },
     {
       "station_id": 35,
@@ -1063,7 +1199,7 @@
       "lat": 60.25,
       "lon": 24.07,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1082,11 +1218,15 @@
           "ice_cm": 26
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 20.3)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 20.3
     },
     {
       "station_id": 36,
@@ -1094,7 +1234,7 @@
       "lat": 60.42,
       "lon": 24.28,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1113,11 +1253,15 @@
           "ice_cm": 27
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 16.5)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 16.5
     },
     {
       "station_id": 37,
@@ -1125,7 +1269,7 @@
       "lat": 60.44,
       "lon": 25.05,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1144,11 +1288,15 @@
           "ice_cm": 26
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 16.9)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 16.9
     },
     {
       "station_id": 38,
@@ -1156,7 +1304,7 @@
       "lat": 60.3,
       "lon": 24.54,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1175,11 +1323,15 @@
           "ice_cm": 25
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 18.7)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 18.7
     },
     {
       "station_id": 39,
@@ -1187,7 +1339,7 @@
       "lat": 60.25,
       "lon": 24.68,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1206,11 +1358,15 @@
           "ice_cm": 24
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 19.3)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 19.3
     },
     {
       "station_id": 40,
@@ -1218,7 +1374,7 @@
       "lat": 60.19,
       "lon": 24.83,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1237,11 +1393,15 @@
           "ice_cm": 22
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 24.1)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 24.1
     },
     {
       "station_id": 41,
@@ -1249,7 +1409,7 @@
       "lat": 60.98,
       "lon": 22.25,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1268,11 +1428,15 @@
           "ice_cm": 29
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 18.8)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 18.8
     },
     {
       "station_id": 42,
@@ -1280,7 +1444,7 @@
       "lat": 63.15,
       "lon": 23.65,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1299,11 +1463,15 @@
           "ice_cm": 41
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 11.0)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 11.0
     },
     {
       "station_id": 43,
@@ -1311,7 +1479,7 @@
       "lat": 65.38,
       "lon": 25.02,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1330,11 +1498,15 @@
           "ice_cm": 54
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 2.7, TDD 10.2)",
+      "forecast_fdd_7d": 2.7,
+      "forecast_tdd_7d": 10.2
     },
     {
       "station_id": 44,
@@ -1342,7 +1514,7 @@
       "lat": 63.1,
       "lon": 21.55,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1361,11 +1533,15 @@
           "ice_cm": 39
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 23.6)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 23.6
     },
     {
       "station_id": 45,
@@ -1373,7 +1549,7 @@
       "lat": 60.35,
       "lon": 22.12,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1392,11 +1568,15 @@
           "ice_cm": 20
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 28.8)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 28.8
     },
     {
       "station_id": 46,
@@ -1404,7 +1584,7 @@
       "lat": 60.45,
       "lon": 26.95,
       "clear_ice_cm": 0,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "records": [
         {
           "date": "2025-01-20",
@@ -1423,11 +1603,15 @@
           "ice_cm": 23
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "ice_cm": 0
         }
       ],
-      "source": "SYKE EO_MR_VIIRS_LIE + historical records"
+      "source": "SYKE EO_MR_VIIRS_LIE + historical records",
+      "forecast_trend": "no_ice",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 22.1)",
+      "forecast_fdd_7d": 0.0,
+      "forecast_tdd_7d": 22.1
     }
   ]
 }
