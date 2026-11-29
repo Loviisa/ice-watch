@@ -73,6 +73,39 @@ function createCirclePolygon(lon, lat, radiusKm, steps = 32) {
   return coords;
 }
 
+function buildIceFillGeoJson(selectedDateStr) {
+  const iceRings = [];
+  const noIceRings = [];
+
+  cachedIcePoints.forEach(pt => {
+    const resolved = resolveMeasurementForDate(pt, selectedDateStr);
+    const iceVal = resolved.ice_cm ?? 0;
+    const ring = createCirclePolygon(pt.lon, pt.lat, 14);
+    if (iceVal > 0) {
+      iceRings.push(ring);
+    } else {
+      noIceRings.push(ring);
+    }
+  });
+
+  return {
+    iceMultiPolygon: {
+      type: "Feature",
+      geometry: {
+        type: "MultiPolygon",
+        coordinates: iceRings.map(r => [r])
+      }
+    },
+    noIceMultiPolygon: {
+      type: "Feature",
+      geometry: {
+        type: "MultiPolygon",
+        coordinates: noIceRings.map(r => [r])
+      }
+    }
+  };
+}
+
 function buildCloudHatchGeoJson(selectedDateStr) {
   const cloudRings = [];
   cachedIcePoints.forEach(pt => {
@@ -105,7 +138,6 @@ function ensureCloudHatchPattern() {
   ctx.strokeStyle = "rgba(15, 23, 42, 0.42)";
   ctx.lineWidth = 1.4;
 
-  // Аккуратный диагональный штрих под 45°
   ctx.beginPath();
   ctx.moveTo(-size, size);
   ctx.lineTo(size * 2, -size);
@@ -133,11 +165,20 @@ function findFirstSymbolLayerId(layers) {
 function applyWaterFillMode(selectedDateStr) {
   if (typeof map === "undefined" || !map.isStyleLoaded()) return;
 
+  const waterFillLegend = document.getElementById("waterFillLegend");
+  if (waterFillLegend) {
+    waterFillLegend.hidden = !waterFillActive;
+  }
+
   const style = map.getStyle();
   if (!style || !Array.isArray(style.layers)) return;
 
-  if (map.getLayer("cloud-hatch-layer")) map.removeLayer("cloud-hatch-layer");
-  if (map.getSource("cloud-hatch-src")) map.removeSource("cloud-hatch-src");
+  ["osm-ice-white-layer", "osm-ice-dark-layer", "cloud-hatch-layer"].forEach(id => {
+    if (map.getLayer(id)) map.removeLayer(id);
+  });
+  ["osm-ice-white-src", "osm-ice-dark-src", "cloud-hatch-src"].forEach(id => {
+    if (map.getSource(id)) map.removeSource(id);
+  });
 
   if (!waterFillActive) {
     originalWaterPaints.forEach((saved, layerId) => {
@@ -205,6 +246,38 @@ function applyWaterFillMode(selectedDateStr) {
       map.setPaintProperty(layer.id, "line-color", waterColor);
     }
   });
+
+  const isOsmRaster = style.layers.some(l => l.type === "raster" && l.id === "osm");
+  if (isOsmRaster) {
+    const fillZones = buildIceFillGeoJson(selectedDateStr);
+
+    if (fillZones.noIceMultiPolygon.geometry.coordinates.length > 0) {
+      map.addSource("osm-ice-dark-src", { type: "geojson", data: fillZones.noIceMultiPolygon });
+      map.addLayer({
+        id: "osm-ice-dark-layer",
+        type: "fill",
+        source: "osm-ice-dark-src",
+        paint: {
+          "fill-color": "#1e293b",
+          "fill-opacity": 0.35
+        }
+      }, beforeSymbolId);
+    }
+
+    if (fillZones.iceMultiPolygon.geometry.coordinates.length > 0) {
+      map.addSource("osm-ice-white-src", { type: "geojson", data: fillZones.iceMultiPolygon });
+      map.addLayer({
+        id: "osm-ice-white-layer",
+        type: "fill",
+        source: "osm-ice-white-src",
+        paint: {
+          "fill-color": "#ffffff",
+          "fill-opacity": 0.65,
+          "fill-outline-color": "#0f172a"
+        }
+      }, beforeSymbolId);
+    }
+  }
 
   ensureCloudHatchPattern();
   const cloudGeoJson = buildCloudHatchGeoJson(selectedDateStr);
@@ -346,9 +419,9 @@ async function loadIcePointsFromJson(url = "./ice_points.json") {
     waterFillBtn.addEventListener("click", () => {
       waterFillActive = !waterFillActive;
       const waterFillLegend = document.getElementById("waterFillLegend");
-        if (waterFillLegend) {
-          waterFillLegend.hidden = !waterFillActive;
-        }
+      if (waterFillLegend) {
+        waterFillLegend.hidden = !waterFillActive;
+      }
       waterFillBtn.setAttribute("aria-pressed", String(waterFillActive));
       waterFillBtn.textContent = waterFillActive
         ? "Reset water & sea colors"
