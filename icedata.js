@@ -4,14 +4,18 @@ let waterFillActive = false;
 let waterFillManualOverride = false;
 const originalWaterPaints = new Map();
 const mockIceUsers = [
-  { name: "Demo user A", initials: "A", place: "Näsijärvi", lon: 23.78, lat: 61.55 },
-  { name: "Demo user B", initials: "B", place: "Pyhäjärvi", lon: 23.68, lat: 61.48 },
-  { name: "Demo user C", initials: "C", place: "Päijänne", lon: 25.55, lat: 61.78 },
-  { name: "Demo user D", initials: "D", place: "Vesijärvi", lon: 25.62, lat: 61.03 }
+  { name: "Demo user A", initials: "A", place: "Näsijärvi", lon: 23.78, lat: 61.55, speedMetersPerSecond: 1 },
+  { name: "Demo user B", initials: "B", place: "Pyhäjärvi", lon: 23.68, lat: 61.48, speedMetersPerSecond: 0.9 },
+  { name: "Demo user C", initials: "C", place: "Päijänne", lon: 25.55, lat: 61.78, speedMetersPerSecond: 1 },
+  { name: "Demo user D", initials: "D", place: "Vesijärvi", lon: 25.62, lat: 61.03, speedMetersPerSecond: 0.9 },
+  { name: "Jaan", initials: "J", activity: "Kite surfing", place: "Gulf of Finland", lon: 26.4, lat: 60.1, speedMetersPerSecond: 1.3 },
+  { name: "Kaisa", initials: "K", activity: "Skating", place: "Gulf of Finland", lon: 26.5, lat: 60.12, speedMetersPerSecond: 1.2 }
 ];
 let mockUserMarkers = [];
+let mockUserAnimationFrame = null;
 let showMockUsers = false;
 let demoButtonClicked = false;
+const MOCK_USER_ROUTE_RADIUS_METERS = 180;
 
 const hasBrowserDom = typeof window !== "undefined" && typeof document !== "undefined";
 
@@ -382,7 +386,11 @@ function renderMockIceUsers(selectedDateStr) {
   const activeMap = getMapInstance();
   if (!hasBrowserDom || !activeMap) return;
 
-  mockUserMarkers.forEach(marker => marker.remove());
+  if (mockUserAnimationFrame !== null) {
+    cancelAnimationFrame(mockUserAnimationFrame);
+    mockUserAnimationFrame = null;
+  }
+  mockUserMarkers.forEach(({ marker }) => marker.remove());
   mockUserMarkers = [];
 
   const button = document.getElementById("mockUsersBtn");
@@ -412,15 +420,35 @@ function renderMockIceUsers(selectedDateStr) {
     element.className = "mock-user-pin";
     element.textContent = user.initials;
     element.setAttribute("role", "img");
-    element.setAttribute("aria-label", `${user.name}, mock location on ${user.place}`);
+    if (user.activity) {
+      element.setAttribute("data-tooltip", `${user.name} · ${user.activity}`);
+      element.setAttribute("tabindex", "0");
+    }
 
     const marker = new maplibregl.Marker({ element, anchor: "center" })
       .setLngLat([user.lon, user.lat])
       .setPopup(new maplibregl.Popup({ offset: 18, closeButton: false })
-        .setText(`${user.name} · on the ice · ${user.place} · mock location`))
+        .setText(user.activity
+          ? `${user.name} · ${user.activity}`
+          : `${user.name} · on the ice · ${user.place} · mock location`))
       .addTo(activeMap);
-    mockUserMarkers.push(marker);
+    element.setAttribute("aria-label", `${user.name}${user.activity ? `, ${user.activity}` : ""}, mock location on ${user.place}`);
+    mockUserMarkers.push({ marker, user });
   });
+
+  const startedAt = performance.now();
+  function animateMockUsers(timestamp) {
+    const elapsedSeconds = (timestamp - startedAt) / 1000;
+    mockUserMarkers.forEach(({ marker, user }) => {
+      const angle = elapsedSeconds * user.speedMetersPerSecond / MOCK_USER_ROUTE_RADIUS_METERS;
+      const eastwardOffset = MOCK_USER_ROUTE_RADIUS_METERS * Math.sin(angle);
+      const longitudeOffset = eastwardOffset /
+        (111320 * Math.cos(user.lat * Math.PI / 180));
+      marker.setLngLat([user.lon + longitudeOffset, user.lat]);
+    });
+    mockUserAnimationFrame = requestAnimationFrame(animateMockUsers);
+  }
+  mockUserAnimationFrame = requestAnimationFrame(animateMockUsers);
 }
 
 async function loadIcePointsFromJson(url = "./ice_points.json") {

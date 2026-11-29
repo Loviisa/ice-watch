@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="./style.css">
 <style>
   .mock-user-pin {
+    position: relative;
     display: grid;
     width: 30px;
     height: 30px;
@@ -19,6 +20,33 @@
     color: #fff;
     font-size: 11px;
     font-weight: 700;
+  }
+  .mock-user-pin[data-tooltip]::after {
+    position: absolute;
+    z-index: 10;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 9px;
+    border: 1px solid rgba(38, 58, 50, 0.16);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    color: #263a32;
+    content: attr(data-tooltip);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 120ms ease;
+  }
+  .mock-user-pin[data-tooltip]:hover::after,
+  .mock-user-pin[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
   }
   #controls button.mock-users-control {
     position: relative;
