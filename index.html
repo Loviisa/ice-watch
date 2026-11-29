@@ -71,14 +71,6 @@
   #mockUsersStatus.location-status {
     margin-top: 5px;
   }
-  .satellite-info {
-    top: 14px;
-    right: 54px;
-    left: auto;
-    bottom: auto;
-    width: min(300px, calc(100vw - 80px));
-    padding: 12px 14px;
-  }
   .satellite-info-heading {
     display: flex;
     align-items: center;
@@ -180,32 +172,34 @@
       <button id="rescueStopButton" class="rescue-stop-button" type="button" hidden>Stop sharing</button>
       <div id="rescueShareStatus" class="location-status" role="status" aria-live="polite">Not active. Nothing is being sent.</div>
       <div id="rescue112Notice" class="rescue-112-notice" role="alert" hidden>
-        <strong>Demo only:</strong> no call or location report is sent to 112. If you need emergency help, call 112 directly.
+        <strong>Demo only:</strong> this would send your location to rescuers and initialize a phone call, but this demo does not send location or place calls. If you need emergency help, call 112 directly.
         <button id="dismiss112Notice" type="button">Dismiss</button>
       </div>
     </div>
   </section>
 </div>
 
-<aside id="satelliteInfo" class="panel satellite-info" aria-labelledby="satelliteInfoTitle" hidden>
-  <div class="satellite-info-heading">
-    <strong id="satelliteInfoTitle">Satellite positions</strong>
-    <span class="badge">ESTIMATED</span>
-  </div>
-  <div id="satelliteStatus" role="status" aria-live="polite">Satellite positions are off.</div>
-  <div id="satelliteLegend" class="satellite-legend" hidden>
-    <span><i class="satellite-key copernicus"></i><strong>Copernicus</strong></span>
-    <span><i class="satellite-key galileo"></i><strong>Galileo</strong></span>
-  </div>
-  <p class="satellite-note">Points are calculated ground projections from public orbital data, not live telemetry; feeds are cached in this browser for two hours. Pan or zoom out to see positions outside Finland; Galileo does not pass over Finland.</p>
-</aside>
+<div id="mapInfoStack" class="map-info-stack">
+  <aside id="satelliteInfo" class="panel satellite-info" aria-labelledby="satelliteInfoTitle" hidden>
+    <div class="satellite-info-heading">
+      <strong id="satelliteInfoTitle">Satellite positions</strong>
+      <span class="badge">ESTIMATED</span>
+    </div>
+    <div id="satelliteStatus" role="status" aria-live="polite">Satellite positions are off.</div>
+    <div id="satelliteLegend" class="satellite-legend" hidden>
+      <span><i class="satellite-key copernicus"></i><strong>Copernicus</strong></span>
+      <span><i class="satellite-key galileo"></i><strong>Galileo</strong></span>
+    </div>
+    <p class="satellite-note">Points are calculated ground projections from public orbital data, not live telemetry; feeds are cached in this browser for two hours. Pan or zoom out to see positions outside Finland; Galileo does not pass over Finland.</p>
+  </aside>
 
-<div id="waterFillLegend" class="panel" hidden>
-  <strong>Ice &amp; cloud fill</strong>
-  <div class="fill-key-row"><span class="fill-swatch fill-swatch-ice"></span><span>Measured ice (&gt; 0 cm)</span></div>
-  <div class="fill-key-row"><span class="fill-swatch fill-swatch-no-ice"></span><span>No ice / 0 cm</span></div>
-  <div class="fill-key-row"><span class="fill-swatch fill-swatch-cloud"></span><span>Cloud cover zone</span></div>
-  <div class="fill-key-note"><span class="badge">!</span>Not a safety guarantee.</div>
+  <div id="waterFillLegend" class="panel" hidden>
+    <strong>Ice &amp; cloud fill</strong>
+    <div class="fill-key-row"><span class="fill-swatch fill-swatch-ice"></span><span>Measured ice (&gt; 0 cm)</span></div>
+    <div class="fill-key-row"><span class="fill-swatch fill-swatch-no-ice"></span><span>No ice / 0 cm</span></div>
+    <div class="fill-key-row"><span class="fill-swatch fill-swatch-cloud"></span><span>Cloud cover zone</span></div>
+    <div class="fill-key-note"><span class="badge">!</span>Not a safety guarantee.</div>
+  </div>
 </div>
 
 <script>
@@ -339,6 +333,7 @@ const communityToggle = document.getElementById("communityToggle");
 const locationStatus = document.getElementById("locationStatus");
 const communityStatus = document.getElementById("communityStatus");
 const rescueShareButton = document.getElementById("rescueShareButton");
+const rescueShareBox = rescueShareButton.closest(".rescue-share");
 const rescueStopButton = document.getElementById("rescueStopButton");
 const rescueShareStatus = document.getElementById("rescueShareStatus");
 const rescue112Notice = document.getElementById("rescue112Notice");
@@ -397,6 +392,7 @@ function updateRescueShareButton() {
   }
   rescueShareButton.disabled = rescueShareActive && !hasCurrentLocation;
   rescueShareButton.classList.toggle("is-emergency", rescueShareActive && hasCurrentLocation);
+  rescueShareBox.classList.toggle("is-emergency", rescueShareActive && hasCurrentLocation);
   rescueShareButton.setAttribute("aria-pressed", String(rescueShareActive));
   rescueStopButton.hidden = !rescueShareActive;
   rescueShareStatus.textContent = rescueShareActive
