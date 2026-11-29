@@ -28,18 +28,13 @@
     <input type="date" id="date">
     <button id="demoBtn" type="button">Jump to last winter (demo)</button>
     <button id="prevBtn" type="button">Show 7 days earlier</button>
-    <button id="waterFillBtn" type="button" aria-pressed="false">Fill lakes &amp; rivers by ice</button>
+    <button id="waterFillBtn" type="button" aria-pressed="false">Fill lakes, rivers &amp; sea by ice</button>
 
     <div id="stamp"></div>
     <div id="sykeSyncDate"></div>
     <div id="caution">
-      <strong>Be extra careful:</strong> white water fill indicates measured ice at nearby stations (not safe ice); dark water indicates open water / no ice.
+      <strong>Be extra careful:</strong> white water fill indicates measured ice at nearby stations (not safe ice); dark water indicates open water / no ice; diagonal hatch marks indicate cloud cover zones.
     </div>
-    <details id="legend">
-      <summary>Satellite ice classes</summary>
-      <img id="legendImg" alt="Legend" onerror="this.style.display='none'">
-      <div class="legend-note"><span class="badge">!</span>No colour does NOT mean safe. There is no "safe" class.</div>
-    </details>
   </section>
 
   <section id="locationPanel" role="tabpanel" aria-labelledby="locationTab" hidden>
@@ -78,12 +73,6 @@
       </div>
     </div>
   </section>
-</div>
-
-<div id="legend" class="panel">
-  <strong>Satellite ice classes</strong>
-  <img id="legendImg" alt="Legend" onerror="this.style.display='none'">
-  <div style="margin-top:6px"><span class="badge">!</span>No colour does NOT mean safe. There is no "safe" class.</div>
 </div>
 
 <script>
@@ -372,5 +361,12 @@ communityToggle.addEventListener("change", () => {
 </script>
 
 <script src="./icedata.js"></script>
+<div id="waterFillLegend" class="panel" hidden>
+  <strong>Ice &amp; cloud fill</strong>
+  <div class="fill-key-row"><span class="fill-swatch fill-swatch-ice"></span><span>Measured ice (&gt; 0 cm)</span></div>
+  <div class="fill-key-row"><span class="fill-swatch fill-swatch-no-ice"></span><span>No ice / 0 cm</span></div>
+  <div class="fill-key-row"><span class="fill-swatch fill-swatch-cloud"></span><span>Cloud cover zone</span></div>
+  <div class="fill-key-note"><span class="badge">!</span>Not a safety guarantee.</div>
+</div>
 </body>
-</html>
+</html> 

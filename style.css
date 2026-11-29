@@ -308,3 +308,50 @@ button, input { font: inherit; }
 .ice-pin-thin { background: #b91c1c; }
 .ice-pin-medium { background: #d97706; }
 .ice-pin-thick { background: #1d4ed8; }
+
+
+#waterFillLegend {
+  bottom: 92px;
+  right: 12px;
+  max-width: 220px;
+  font-size: 12px;
+}
+
+#waterFillLegend .fill-key-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+#waterFillLegend .fill-swatch {
+  width: 18px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1.5px solid #0f172a;
+  flex: 0 0 auto;
+}
+
+#waterFillLegend .fill-swatch-ice {
+  background: #ffffff;
+}
+
+#waterFillLegend .fill-swatch-no-ice {
+  background: #1e293b;
+}
+
+#waterFillLegend .fill-swatch-cloud {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.85) 3px,
+    rgba(15, 23, 42, 0.5) 3px,
+    rgba(15, 23, 42, 0.5) 5px
+  );
+}
+
+#waterFillLegend .fill-key-note {
+  margin-top: 8px;
+  color: #475569;
+  font-size: 11px;
+}
