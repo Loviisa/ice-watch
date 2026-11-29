@@ -71,6 +71,50 @@
   #mockUsersStatus.location-status {
     margin-top: 5px;
   }
+  .satellite-info {
+    top: 14px;
+    right: 54px;
+    left: auto;
+    bottom: auto;
+    width: min(300px, calc(100vw - 80px));
+    padding: 12px 14px;
+  }
+  .satellite-info-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .satellite-legend {
+    display: flex;
+    gap: 14px;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .satellite-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .satellite-key {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .satellite-key.copernicus {
+    background: #2563eb;
+  }
+  .satellite-key.galileo {
+    background: #059669;
+  }
+  .satellite-note {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+  }
 </style>
 <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
 </head>
@@ -189,6 +233,7 @@ const NLS_STYLE = NLS_API_KEY
     "?TileMatrixSet=WGS84_Pseudo-Mercator&api-key=" + encodeURIComponent(NLS_API_KEY)
   : null;
 let baseName = NLS_STYLE ? "nls" : "osm";
+window.iceWatchBaseName = baseName;
 
 const map = new maplibregl.Map({
   container: "map",
@@ -221,10 +266,17 @@ function updateTabs() {
 function setBase(name) {
   if (name === baseName || (name === "nls" && !NLS_STYLE)) return;
   baseName = name;
+  window.iceWatchBaseName = baseName;
   window.iceWatchMapStyleLoaded = false;
+  if (typeof window.resetWaterFillOverride === "function") {
+    window.resetWaterFillOverride();
+  }
   map.setStyle(name === "nls" ? NLS_STYLE : OSM_STYLE, { diff: false });
   updateTabs();
   setAttribution();
+  if (typeof window.syncWaterFillByBaseMap === "function") {
+    setTimeout(() => window.syncWaterFillByBaseMap(), 80);
+  }
 }
 
 let currentDate = daysAgo(2);
@@ -456,16 +508,6 @@ communityToggle.addEventListener("change", () => {
 </script>
 
 <script src="./icedata.js"></script>
-<<<<<<< HEAD
 <script type="module" src="./satellites.js"></script>
-<div id="waterFillLegend" class="panel" hidden>
-  <strong>Ice &amp; cloud fill</strong>
-  <div class="fill-key-row"><span class="fill-swatch fill-swatch-ice"></span><span>Measured ice (&gt; 0 cm)</span></div>
-  <div class="fill-key-row"><span class="fill-swatch fill-swatch-no-ice"></span><span>No ice / 0 cm</span></div>
-  <div class="fill-key-row"><span class="fill-swatch fill-swatch-cloud"></span><span>Cloud cover zone</span></div>
-  <div class="fill-key-note"><span class="badge">!</span>Not a safety guarantee.</div>
-</div>
-=======
->>>>>>> 22fd2ae69e5536e008573600c974a9ac763b0c72
 </body>
 </html>
