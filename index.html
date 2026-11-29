@@ -51,7 +51,7 @@
       <strong>Demo account</strong>
       <span class="badge">SIGNED IN · DEMO</span>
     </div>
-    <p class="demo-note">Prototype only. This page has no real login or server.</p>
+    <p class="demo-note">Prototype only: no real login, server, or responder API. Map providers may receive tile requests for the area displayed.</p>
 
     <label class="choice-row" for="locationToggle">
       <input id="locationToggle" type="checkbox">
@@ -69,10 +69,12 @@
     </label>
     <div id="communityStatus" class="location-status" role="status" aria-live="polite">Community sharing is off.</div>
 
-    <div class="rescue-placeholder">
-      <strong>Rescue professionals</strong>
-      <span class="badge">NOT CONNECTED</span>
-      <p>No rescue service receives your location. This demo does not contact emergency services.</p>
+    <div class="rescue-share">
+      <strong>Rescue location sharing</strong>
+      <span class="badge">DEMO · LOCAL ONLY</span>
+      <p>This is not an emergency alert. It starts demo tracking; no location is sent to responders because no API is connected.</p>
+      <button id="rescueShareButton" class="rescue-share-button" type="button" aria-pressed="false">Start live location sharing</button>
+      <div id="rescueShareStatus" class="location-status" role="status" aria-live="polite">Not active. Nothing is being sent.</div>
     </div>
   </section>
 </div>
@@ -188,6 +190,7 @@ function showAppTab(tabName) {
   const isMapTab = tabName === "map";
   document.getElementById("mapPanel").hidden = !isMapTab;
   document.getElementById("locationPanel").hidden = isMapTab;
+  document.getElementById("legend").hidden = !isMapTab;
   document.getElementById("mapTab").setAttribute("aria-selected", String(isMapTab));
   document.getElementById("locationTab").setAttribute("aria-selected", String(!isMapTab));
   document.getElementById("mapTab").tabIndex = isMapTab ? 0 : -1;
@@ -219,11 +222,15 @@ document.getElementById("prevBtn").addEventListener("click", () => {
 let locationWatchId = null;
 let myLocationMarker = null;
 let hasCurrentLocation = false;
+let lastCoordinates = null;
+let rescueShareActive = false;
 const locationToggle = document.getElementById("locationToggle");
 const onIceToggle = document.getElementById("onIceToggle");
 const communityToggle = document.getElementById("communityToggle");
 const locationStatus = document.getElementById("locationStatus");
 const communityStatus = document.getElementById("communityStatus");
+const rescueShareButton = document.getElementById("rescueShareButton");
+const rescueShareStatus = document.getElementById("rescueShareStatus");
 
 function stopLocationSharing(statusMessage) {
   if (locationWatchId !== null) {
@@ -231,11 +238,16 @@ function stopLocationSharing(statusMessage) {
     locationWatchId = null;
   }
   locationToggle.checked = false;
+  rescueShareActive = false;
+  rescueShareButton.textContent = "Start live location sharing";
+  rescueShareButton.setAttribute("aria-pressed", "false");
+  rescueShareStatus.textContent = "Not active. Nothing is being sent.";
   if (myLocationMarker) {
     myLocationMarker.remove();
     myLocationMarker = null;
   }
   hasCurrentLocation = false;
+  lastCoordinates = null;
   onIceToggle.checked = false;
   onIceToggle.disabled = true;
   communityToggle.checked = false;
@@ -244,33 +256,66 @@ function stopLocationSharing(statusMessage) {
   locationStatus.textContent = statusMessage;
 }
 
-function enableLocationSharing() {
-  if (!navigator.geolocation) {
-    locationToggle.checked = false;
-    locationStatus.textContent = "This browser does not support location.";
+function updateMyLocationMarker() {
+  if (!locationToggle.checked || !lastCoordinates) {
+    if (myLocationMarker) {
+      myLocationMarker.remove();
+      myLocationMarker = null;
+    }
     return;
   }
 
+  const { latitude, longitude } = lastCoordinates;
+  if (!myLocationMarker) {
+    const element = document.createElement("div");
+    element.className = "my-location-pin";
+    myLocationMarker = new maplibregl.Marker({ element })
+      .setLngLat([longitude, latitude])
+      .setPopup(new maplibregl.Popup({ offset: 14 }).setText("Your location"))
+      .addTo(map);
+    map.flyTo({ center: [longitude, latitude], zoom: Math.max(map.getZoom(), 12) });
+  } else {
+    myLocationMarker.setLngLat([longitude, latitude]);
+  }
+}
+
+function updateRescueShareButton() {
+  rescueShareButton.textContent = rescueShareActive
+    ? "Stop live location sharing"
+    : "Start live location sharing";
+  rescueShareButton.setAttribute("aria-pressed", String(rescueShareActive));
+  rescueShareStatus.textContent = rescueShareActive
+    ? "Demo only: no location is sent to responders. Map providers may receive tile requests for the area shown."
+    : "Not active. Nothing is being sent.";
+}
+
+function enableLocationSharing() {
+  if (!navigator.geolocation) {
+    stopLocationSharing("This browser does not support location.");
+    return;
+  }
+
+  if (locationWatchId !== null) {
+    updateMyLocationMarker();
+    onIceToggle.disabled = !hasCurrentLocation || !locationToggle.checked;
+    communityToggle.disabled = !locationToggle.checked || !hasCurrentLocation || !onIceToggle.checked;
+    locationStatus.textContent = locationToggle.checked
+      ? "Your location is shown on the map."
+      : "Location is tracked locally for the demo only.";
+    return;
+  }
   locationStatus.textContent = "Waiting for your device location…";
   locationWatchId = navigator.geolocation.watchPosition(
     position => {
       const { latitude, longitude } = position.coords;
-      if (!myLocationMarker) {
-        const element = document.createElement("div");
-        element.className = "my-location-pin";
-        myLocationMarker = new maplibregl.Marker({ element })
-          .setLngLat([longitude, latitude])
-          .setPopup(new maplibregl.Popup({ offset: 14 }).setText("Your location — shown on this device only"))
-          .addTo(map);
-        map.flyTo({ center: [longitude, latitude], zoom: Math.max(map.getZoom(), 12) });
-      } else {
-        myLocationMarker.setLngLat([longitude, latitude]);
-      }
-
+      lastCoordinates = { latitude, longitude };
+      updateMyLocationMarker();
       hasCurrentLocation = true;
-      onIceToggle.disabled = false;
-      communityToggle.disabled = !onIceToggle.checked;
-      locationStatus.textContent = "Your location is shown on this device only.";
+      onIceToggle.disabled = !locationToggle.checked;
+      communityToggle.disabled = !locationToggle.checked || !onIceToggle.checked;
+      locationStatus.textContent = locationToggle.checked
+        ? "Your location is shown on the map."
+        : "Location is tracked locally for the demo only.";
       if (communityToggle.checked) {
         communityStatus.textContent = "Demo sharing is on here only; no location is sent to other users.";
       }
@@ -290,7 +335,25 @@ function enableLocationSharing() {
 locationToggle.addEventListener("change", () => {
   if (locationToggle.checked) {
     enableLocationSharing();
+  } else if (rescueShareActive) {
+    onIceToggle.checked = false;
+    onIceToggle.disabled = true;
+    communityToggle.checked = false;
+    communityToggle.disabled = true;
+    communityStatus.textContent = "Community sharing is off.";
+    updateMyLocationMarker();
+    locationStatus.textContent = "Location is tracked locally for the demo only.";
   } else {
+    stopLocationSharing("Location is off.");
+  }
+});
+
+rescueShareButton.addEventListener("click", () => {
+  rescueShareActive = !rescueShareActive;
+  updateRescueShareButton();
+  if (rescueShareActive) {
+    enableLocationSharing();
+  } else if (!locationToggle.checked) {
     stopLocationSharing("Location is off.");
   }
 });
