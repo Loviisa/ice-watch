@@ -2,6 +2,14 @@ let cachedIcePoints = [];
 let activeMarkers = [];
 let waterFillActive = false;
 const originalWaterPaints = new Map();
+const mockIceUsers = [
+  { name: "Demo user A", initials: "A", place: "Näsijärvi", lon: 23.78, lat: 61.55 },
+  { name: "Demo user B", initials: "B", place: "Pyhäjärvi", lon: 23.68, lat: 61.48 },
+  { name: "Demo user C", initials: "C", place: "Päijänne", lon: 25.55, lat: 61.78 },
+  { name: "Demo user D", initials: "D", place: "Vesijärvi", lon: 25.62, lat: 61.03 }
+];
+let mockUserMarkers = [];
+let showMockUsers = false;
 
 function resolveMeasurementForDate(pt, selectedDateStr) {
   const recs = Array.isArray(pt.records) ? pt.records : [];
@@ -204,6 +212,7 @@ function renderIceMarkers(selectedDateStr) {
   activeMarkers.forEach(m => m.remove());
   activeMarkers = [];
 
+  renderMockIceUsers(selectedDateStr);
   applyWaterFillMode(selectedDateStr);
 
   cachedIcePoints.forEach(pt => {
@@ -238,6 +247,46 @@ function renderIceMarkers(selectedDateStr) {
   });
 }
 
+function renderMockIceUsers(selectedDateStr) {
+  mockUserMarkers.forEach(marker => marker.remove());
+  mockUserMarkers = [];
+
+  const button = document.getElementById("mockUsersBtn");
+  const status = document.getElementById("mockUsersStatus");
+  const demoDate = selectedDateStr === "2025-04-04";
+  if (!demoDate) showMockUsers = false;
+
+  if (button) {
+    button.disabled = !demoDate;
+    button.setAttribute("aria-pressed", String(showMockUsers));
+    button.textContent = showMockUsers ? "Hide other users" : "Show other users";
+  }
+  if (status) {
+    status.textContent = demoDate
+      ? showMockUsers
+        ? `Showing ${mockIceUsers.length} mock user locations for 04.04.2025. These are sample locations, not real users.`
+        : "Sample user locations are available for 04.04.2025 only."
+      : "Mock locations are available only on 04.04.2025.";
+  }
+
+  if (!demoDate || !showMockUsers) return;
+
+  mockIceUsers.forEach(user => {
+    const element = document.createElement("div");
+    element.className = "mock-user-pin";
+    element.textContent = user.initials;
+    element.setAttribute("role", "img");
+    element.setAttribute("aria-label", `${user.name}, mock location on ${user.place}`);
+
+    const marker = new maplibregl.Marker({ element, anchor: "center" })
+      .setLngLat([user.lon, user.lat])
+      .setPopup(new maplibregl.Popup({ offset: 18, closeButton: false })
+        .setText(`${user.name} · on the ice · ${user.place} · mock location`))
+      .addTo(map);
+    mockUserMarkers.push(marker);
+  });
+}
+
 async function loadIcePointsFromJson(url = "./ice_points.json") {
   const res = await fetch(url);
   if (!res.ok) throw new Error("Failed to load ice JSON");
@@ -256,6 +305,14 @@ async function loadIcePointsFromJson(url = "./ice_points.json") {
 
   if (dateInput) {
     dateInput.addEventListener("change", () => renderIceMarkers(dateInput.value));
+  }
+
+  const mockUsersBtn = document.getElementById("mockUsersBtn");
+  if (mockUsersBtn) {
+    mockUsersBtn.addEventListener("click", () => {
+      showMockUsers = !showMockUsers;
+      renderIceMarkers(getActiveDate());
+    });
   }
 
   ["demoBtn", "prevBtn"].forEach(id => {

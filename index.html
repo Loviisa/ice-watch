@@ -6,6 +6,21 @@
 <title>Ice Watch Finland</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
 <link rel="stylesheet" href="./style.css">
+<style>
+  .mock-user-pin {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #7c3aed;
+    box-shadow: 0 1px 5px rgba(31, 51, 42, 0.4);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+</style>
 <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
 </head>
 <body>
@@ -25,6 +40,8 @@
     </div>
     <label for="date">Measurement date</label>
     <input type="date" id="date">
+    <button id="mockUsersBtn" type="button" aria-pressed="false" disabled>Show other users</button>
+    <div id="mockUsersStatus" role="status" aria-live="polite">Mock locations are available only on 04.04.2025.</div>
     <button id="demoBtn" type="button">Jump to last winter (demo)</button>
     <button id="prevBtn" type="button">Show 7 days earlier</button>
     <button id="waterFillBtn" type="button" aria-pressed="false">Fill lakes &amp; rivers by ice</button>
