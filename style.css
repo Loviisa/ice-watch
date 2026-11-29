@@ -9,6 +9,7 @@
   --danger: #b3261e;
   --danger-hover: #8f1d17;
   --shadow: 0 12px 32px rgba(31, 51, 42, 0.15);
+  --sidebar-width: 348px;
 }
 
 * {
@@ -44,16 +45,89 @@ input {
   line-height: 1.45;
 }
 
-#controls {
-  top: 14px;
-  left: 14px;
-  width: min(360px, calc(100vw - 28px));
-  max-height: calc(100vh - 28px);
-  max-height: calc(100dvh - 28px);
+.sidebar-open-btn {
+  position: fixed;
+  z-index: 15;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(31, 51, 42, 0.16);
+  cursor: pointer;
+}
+
+.sidebar-open-btn:hover {
+  background: var(--surface-soft);
+}
+
+body.sidebar-desktop-collapsed .sidebar-open-btn {
+  display: inline-flex;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  z-index: 19;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+.sidebar-backdrop.is-open {
+  display: block;
+}
+
+#controls.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 20;
+  width: var(--sidebar-width);
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0;
+  padding: 0;
+  transform: translateX(0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.sidebar-desktop-collapsed #controls.app-sidebar {
+  transform: translateX(-100%);
+}
+
+.sidebar-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: max(12px, env(safe-area-inset-top)) 14px 0 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.sidebar-scroll {
+  flex: 1;
   overflow-y: auto;
-  padding: 16px;
+  padding: 14px 16px max(18px, env(safe-area-inset-bottom));
   scrollbar-color: #c4d0c7 transparent;
   scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
 }
 
 #controls label {
@@ -95,13 +169,14 @@ input {
 }
 
 #appTabs {
+  flex: 1;
   display: flex;
   gap: 4px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: 0;
+  border-bottom: 0;
 }
 
-#controls #appTabs button {
+#controls #appTabs button[role="tab"] {
   flex: 1;
   margin: 0;
   padding: 9px 8px;
@@ -113,13 +188,37 @@ input {
   font-size: 13px;
 }
 
-#controls #appTabs button[aria-selected="true"] {
+#controls #appTabs button[role="tab"][aria-selected="true"] {
   border-bottom-color: var(--green);
   color: var(--green);
 }
 
 #controls #appTabs button:focus-visible {
   outline-offset: -2px;
+}
+
+#controls button.sidebar-collapse-btn {
+  flex: 0 0 auto;
+  margin: 0 0 4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1;
+}
+
+#controls button.sidebar-collapse-btn:hover {
+  background: #e9efeb;
+}
+
+.sidebar-collapse-btn .icon-mobile {
+  display: none;
 }
 
 #basetabs {
@@ -209,12 +308,6 @@ input {
   max-height: min(60dvh, 480px);
   overflow-y: auto;
   padding: 14px 16px;
-}
-
-#sykeSyncDate {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 11px;
 }
 
 #caution {
@@ -511,19 +604,32 @@ input {
   font-size: 11px;
 }
 
-@media (max-width: 600px) {
-  #controls {
-    top: 10px;
-    left: 10px;
-    width: calc(100vw - 20px);
-    max-height: calc(100vh - 20px);
-    max-height: calc(100dvh - 20px);
-    padding: 14px;
+@media (max-width: 768px) {
+  .sidebar-open-btn {
+    display: inline-flex;
+  }
+
+  .sidebar-collapse-btn .icon-desktop {
+    display: none;
+  }
+
+  .sidebar-collapse-btn .icon-mobile {
+    display: inline;
+  }
+
+  #controls.app-sidebar {
+    width: min(86vw, 336px);
+    border-radius: 0 16px 16px 0;
+    transform: translateX(-100%);
+  }
+
+  body.sidebar-mobile-open #controls.app-sidebar {
+    transform: translateX(0);
   }
 
   .map-info-stack {
     right: 10px;
-    bottom: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
     max-height: calc(100vh - 28px);
     max-height: calc(100dvh - 28px);
   }

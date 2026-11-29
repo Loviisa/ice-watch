@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ice Watch Finland</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
 <link rel="stylesheet" href="./style.css">
@@ -142,70 +142,89 @@
 
 <div id="map"></div>
 
-<div id="controls" class="panel">
-  <div id="appTabs" role="tablist" aria-label="App sections">
-    <button id="mapTab" type="button" role="tab" aria-selected="true" aria-controls="mapPanel">Map</button>
-    <button id="locationTab" type="button" role="tab" aria-selected="false" aria-controls="locationPanel" tabindex="-1">My location</button>
+<button id="sidebarToggleBtn" class="sidebar-open-btn" type="button" aria-controls="controls" aria-expanded="false" aria-label="Open sidebar">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <line x1="3" y1="6" x2="21" y2="6"></line>
+    <line x1="3" y1="12" x2="21" y2="12"></line>
+    <line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+  <span>Menu</span>
+</button>
+
+<div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+<aside id="controls" class="panel app-sidebar" aria-label="Ice Watch sidebar">
+  <div class="sidebar-topbar">
+    <div id="appTabs" role="tablist" aria-label="App sections">
+      <button id="mapTab" type="button" role="tab" aria-selected="true" aria-controls="mapPanel">Map</button>
+      <button id="locationTab" type="button" role="tab" aria-selected="false" aria-controls="locationPanel" tabindex="-1">My location</button>
+    </div>
+    <button id="sidebarCloseBtn" class="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+      <span class="icon-desktop">‹</span>
+      <span class="icon-mobile">✕</span>
+    </button>
   </div>
 
-  <section id="mapPanel" role="tabpanel" aria-labelledby="mapTab">
-    <div id="basetabs" role="group" aria-label="Base map">
-      <button id="tabOsm" type="button" aria-pressed="false">OpenStreetMap</button>
-      <button id="tabNls" type="button" aria-pressed="false">Finnish map (NLS)</button>
-    </div>
-    <label for="date">Measurement date</label>
-    <input type="date" id="date">
-    <button id="demoBtn" type="button">Jump to last winter (demo)</button>
-    <button id="prevBtn" type="button">Show 7 days earlier</button>
-    <button id="waterFillBtn" type="button" aria-pressed="false">Fill lakes, rivers &amp; sea by ice</button>
-    <button id="satelliteToggle" type="button" aria-pressed="false">Show Copernicus &amp; Galileo</button>
-
-    <div id="stamp"></div>
-    <div id="sykeSyncDate"></div>
-    <div id="caution">
-      <strong>Be extra careful:</strong> white water fill indicates measured ice at nearby stations (not safe ice); dark water indicates open water / no ice; diagonal hatch marks indicate cloud cover zones.
-    </div>
-  </section>
-
-  <section id="locationPanel" role="tabpanel" aria-labelledby="locationTab" hidden>
-    <div class="account-heading">
-      <strong>Demo account</strong>
-      <span class="badge">SIGNED IN · DEMO</span>
-    </div>
-    <p class="demo-note">Prototype only: no real login, server, or responder API. Map providers may receive tile requests for the area displayed.</p>
-
-    <label class="choice-row" for="locationToggle">
-      <input id="locationToggle" type="checkbox">
-      <span><strong>Show my live location on this map</strong><br><small>Uses your device's location while enabled.</small></span>
-    </label>
-    <div id="locationStatus" class="location-status" role="status" aria-live="polite" hidden>Location is off.</div>
-
-    <label class="choice-row" for="onIceToggle">
-      <input id="onIceToggle" type="checkbox" disabled>
-      <span><strong>I'm currently on the ice</strong><br><small>Self-reported; the app cannot verify ice conditions.</small></span>
-    </label>
-    <label class="choice-row" for="communityToggle">
-      <input id="communityToggle" type="checkbox" disabled>
-      <span><strong>Share with app users</strong><br><small>Demo only: not transmitted or visible to other users.</small></span>
-    </label>
-    <div id="communityStatus" class="location-status" role="status" aria-live="polite" hidden>Community sharing is off.</div>
-    <button id="mockUsersBtn" class="mock-users-control" type="button" aria-pressed="false" disabled hidden>Show other users</button>
-    <div id="mockUsersStatus" class="location-status" role="status" aria-live="polite" hidden>Mock locations are available only on 04.04.2025.</div>
-
-    <div class="rescue-share">
-      <strong>Rescue location sharing</strong>
-      <span class="badge">DEMO · LOCAL ONLY</span>
-      <p>This is not an emergency alert. It starts demo tracking; no location is sent to responders because no API is connected.</p>
-      <button id="rescueShareButton" class="rescue-share-button" type="button" aria-pressed="false">Share my location</button>
-      <button id="rescueStopButton" class="rescue-stop-button" type="button" hidden>Stop sharing</button>
-      <div id="rescueShareStatus" class="location-status" role="status" aria-live="polite">Not active. Nothing is being sent.</div>
-      <div id="rescue112Notice" class="rescue-112-notice" role="alert" hidden>
-        <strong>Demo only:</strong> this would send your location to rescuers and initialize a phone call, but this demo does not send location or place calls. If you need emergency help, call 112 directly.
-        <button id="dismiss112Notice" type="button">Dismiss</button>
+  <div class="sidebar-scroll">
+    <section id="mapPanel" role="tabpanel" aria-labelledby="mapTab">
+      <div id="basetabs" role="group" aria-label="Base map">
+        <button id="tabOsm" type="button" aria-pressed="false">OpenStreetMap</button>
+        <button id="tabNls" type="button" aria-pressed="false">Finnish map (NLS)</button>
       </div>
-    </div>
-  </section>
-</div>
+      <label for="date">Measurement date</label>
+      <input type="date" id="date">
+      <button id="demoBtn" type="button">Jump to last winter (demo)</button>
+      <button id="prevBtn" type="button">Show 7 days earlier</button>
+      <button id="waterFillBtn" type="button" aria-pressed="false">Fill lakes, rivers &amp; sea by ice</button>
+      <button id="satelliteToggle" type="button" aria-pressed="false">Show Copernicus &amp; Galileo</button>
+
+      <div id="stamp"></div>
+      <div id="sykeSyncDate"></div>
+      <div id="caution">
+        <strong>Be extra careful:</strong> white water fill indicates measured ice at nearby stations (not safe ice); dark water indicates open water / no ice; diagonal hatch marks indicate cloud cover zones.
+      </div>
+    </section>
+
+    <section id="locationPanel" role="tabpanel" aria-labelledby="locationTab" hidden>
+      <div class="account-heading">
+        <strong>Demo account</strong>
+        <span class="badge">SIGNED IN · DEMO</span>
+      </div>
+      <p class="demo-note">Prototype only: no real login, server, or responder API. Map providers may receive tile requests for the area displayed.</p>
+
+      <label class="choice-row" for="locationToggle">
+        <input id="locationToggle" type="checkbox">
+        <span><strong>Show my live location on this map</strong><br><small>Uses your device's location while enabled.</small></span>
+      </label>
+      <div id="locationStatus" class="location-status" role="status" aria-live="polite" hidden>Location is off.</div>
+
+      <label class="choice-row" for="onIceToggle">
+        <input id="onIceToggle" type="checkbox" disabled>
+        <span><strong>I'm currently on the ice</strong><br><small>Self-reported; the app cannot verify ice conditions.</small></span>
+      </label>
+      <label class="choice-row" for="communityToggle">
+        <input id="communityToggle" type="checkbox" disabled>
+        <span><strong>Share with app users</strong><br><small>Demo only: not transmitted or visible to other users.</small></span>
+      </label>
+      <div id="communityStatus" class="location-status" role="status" aria-live="polite" hidden>Community sharing is off.</div>
+      <button id="mockUsersBtn" class="mock-users-control" type="button" aria-pressed="false" disabled hidden>Show other users</button>
+      <div id="mockUsersStatus" class="location-status" role="status" aria-live="polite" hidden>Mock locations are available only on 04.04.2025.</div>
+
+      <div class="rescue-share">
+        <strong>Rescue location sharing</strong>
+        <span class="badge">DEMO · LOCAL ONLY</span>
+        <p>This is not an emergency alert. It starts demo tracking; no location is sent to responders because no API is connected.</p>
+        <button id="rescueShareButton" class="rescue-share-button" type="button" aria-pressed="false">Share my location</button>
+        <button id="rescueStopButton" class="rescue-stop-button" type="button" hidden>Stop sharing</button>
+        <div id="rescueShareStatus" class="location-status" role="status" aria-live="polite">Not active. Nothing is being sent.</div>
+        <div id="rescue112Notice" class="rescue-112-notice" role="alert" hidden>
+          <strong>Demo only:</strong> this would send your location to rescuers and initialize a phone call, but this demo does not send location or place calls. If you need emergency help, call 112 directly.
+          <button id="dismiss112Notice" type="button">Dismiss</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</aside>
 
 <div id="mapInfoStack" class="map-info-stack">
   <aside id="satelliteInfo" class="panel satellite-info" aria-labelledby="satelliteInfoTitle" hidden>
@@ -278,6 +297,70 @@ function setAttribution() {
   map.addControl(attrControl);
 }
 setAttribution();
+
+/* Управление мобильным drawer и сворачиваемым десктопным sidebar */
+const sidebarEl = document.getElementById("controls");
+const sidebarToggleBtn = document.getElementById("sidebarToggleBtn");
+const sidebarCloseBtn = document.getElementById("sidebarCloseBtn");
+const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+const mobileMq = window.matchMedia("(max-width: 768px)");
+
+function syncSidebarUi() {
+  if (mobileMq.matches) {
+    const isOpen = document.body.classList.contains("sidebar-mobile-open");
+    sidebarBackdrop.classList.toggle("is-open", isOpen);
+    sidebarBackdrop.setAttribute("aria-hidden", String(!isOpen));
+    sidebarToggleBtn.setAttribute("aria-expanded", String(isOpen));
+  } else {
+    document.body.classList.remove("sidebar-mobile-open");
+    sidebarBackdrop.classList.remove("is-open");
+    sidebarBackdrop.setAttribute("aria-hidden", "true");
+    const isCollapsed = document.body.classList.contains("sidebar-desktop-collapsed");
+    sidebarToggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
+  }
+}
+
+function openSidebar() {
+  if (mobileMq.matches) {
+    document.body.classList.add("sidebar-mobile-open");
+  } else {
+    document.body.classList.remove("sidebar-desktop-collapsed");
+  }
+  syncSidebarUi();
+}
+
+function closeSidebar() {
+  if (mobileMq.matches) {
+    document.body.classList.remove("sidebar-mobile-open");
+  } else {
+    document.body.classList.add("sidebar-desktop-collapsed");
+  }
+  syncSidebarUi();
+}
+
+sidebarToggleBtn.addEventListener("click", openSidebar);
+sidebarCloseBtn.addEventListener("click", closeSidebar);
+sidebarBackdrop.addEventListener("click", closeSidebar);
+mobileMq.addEventListener("change", syncSidebarUi);
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && mobileMq.matches && document.body.classList.contains("sidebar-mobile-open")) {
+    closeSidebar();
+  }
+});
+
+let touchStartX = null;
+sidebarEl.addEventListener("touchstart", e => {
+  if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+}, { passive: true });
+sidebarEl.addEventListener("touchend", e => {
+  if (touchStartX === null) return;
+  const deltaX = e.changedTouches[0].clientX - touchStartX;
+  touchStartX = null;
+  if (mobileMq.matches && deltaX < -55) closeSidebar();
+}, { passive: true });
+
+syncSidebarUi();
 
 function updateTabs() {
   document.getElementById("tabOsm").setAttribute("aria-pressed", String(baseName === "osm"));
