@@ -125,6 +125,17 @@ button, input { font: inherit; }
 #mapPanel > button:hover { border-color: #bdcfc2; background: var(--surface-soft); }
 #stamp { margin-top: 12px; color: var(--muted); font-size: 12px; }
 #sykeSyncDate { margin-top: 6px; color: var(--muted); font-size: 11px; }
+#satelliteStatus { margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+.satellite-note { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+.satellite-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; color: var(--muted); font-size: 11px; }
+.satellite-legend[hidden] { display: none; }
+.satellite-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.satellite-key { width: 9px; height: 9px; border: 1px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(38, 58, 50, 0.3); }
+.satellite-key.copernicus { background: #d97732; }
+.satellite-key.galileo { background: #3478a8; }
+.satellite-popup { color: var(--ink); font: 12px/1.45 system-ui, sans-serif; }
+.satellite-popup strong { display: block; margin-bottom: 4px; font-size: 13px; }
+.satellite-popup small { display: block; margin-top: 5px; color: var(--muted); }
 #caution {
   margin-top: 14px;
   padding: 10px 12px;

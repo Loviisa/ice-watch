@@ -28,6 +28,13 @@
     <button id="demoBtn" type="button">Jump to last winter (demo)</button>
     <button id="prevBtn" type="button">Show 7 days earlier</button>
     <button id="waterFillBtn" type="button" aria-pressed="false">Fill lakes, rivers &amp; sea by ice</button>
+    <button id="satelliteToggle" type="button" aria-pressed="false">Show Copernicus &amp; Galileo</button>
+    <div id="satelliteStatus" role="status" aria-live="polite">Satellite positions are off.</div>
+    <div id="satelliteLegend" class="satellite-legend" hidden>
+      <span><i class="satellite-key copernicus"></i>Copernicus</span>
+      <span><i class="satellite-key galileo"></i>Galileo</span>
+    </div>
+    <p class="satellite-note">Points are calculated ground projections from public orbital data, not live telemetry; feeds are cached in this browser for two hours. Pan or zoom out to see positions outside Finland; Galileo does not pass over Finland.</p>
 
     <div id="stamp"></div>
     <div id="sykeSyncDate"></div>
@@ -105,6 +112,8 @@ const map = new maplibregl.Map({
   center: [25.0, 61.2],
   zoom: 7
 });
+window.iceWatchMap = map;
+window.iceWatchMapStyleLoaded = false;
 map.addControl(new maplibregl.NavigationControl(), "top-right");
 
 let attrControl = null;
@@ -112,7 +121,7 @@ function setAttribution() {
   if (attrControl) map.removeControl(attrControl);
   attrControl = new maplibregl.AttributionControl({
     compact: true,
-    customAttribution: "Station data: SYKE / Open-Meteo" +
+    customAttribution: "Station data: SYKE / Open-Meteo | Satellite orbit data: CelesTrak" +
       (baseName === "nls" ? " | Base map: © Maanmittauslaitos (CC BY 4.0)" : "")
   });
   map.addControl(attrControl);
@@ -128,6 +137,7 @@ function updateTabs() {
 function setBase(name) {
   if (name === baseName || (name === "nls" && !NLS_STYLE)) return;
   baseName = name;
+  window.iceWatchMapStyleLoaded = false;
   map.setStyle(name === "nls" ? NLS_STYLE : OSM_STYLE, { diff: false });
   updateTabs();
   setAttribution();
@@ -141,7 +151,10 @@ function setDateDisplay(date) {
   document.getElementById("stamp").innerHTML = "<strong>Selected date:</strong> " + date;
 }
 
-map.on("style.load", () => setDateDisplay(currentDate));
+map.on("style.load", () => {
+  window.iceWatchMapStyleLoaded = true;
+  setDateDisplay(currentDate);
+});
 
 updateTabs();
 document.getElementById("tabOsm").addEventListener("click", () => setBase("osm"));
@@ -359,6 +372,7 @@ communityToggle.addEventListener("change", () => {
 </script>
 
 <script src="./icedata.js"></script>
+<script type="module" src="./satellites.js"></script>
 <div id="waterFillLegend" class="panel" hidden>
   <strong>Ice &amp; cloud fill</strong>
   <div class="fill-key-row"><span class="fill-swatch fill-swatch-ice"></span><span>Measured ice (&gt; 0 cm)</span></div>
