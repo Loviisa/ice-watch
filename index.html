@@ -6,20 +6,11 @@
 <title>Ice Watch Finland</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
 <link rel="stylesheet" href="./style.css">
-<style>
-  /* Base map tabs (kept here so style.css does not need to change) */
-  #basetabs { display:flex; margin-bottom:10px; }
-  #controls #basetabs button { flex:1; margin:0; padding:7px 6px; font-size:13px; border:1px solid #14212b; background:#fff; color:#14212b; cursor:pointer; }
-  #controls #basetabs button:first-child { border-radius:8px 0 0 8px; }
-  #controls #basetabs button:last-child { border-radius:0 8px 8px 0; border-left:0; }
-  #controls #basetabs button[aria-pressed="true"] { background:#14212b; color:#fff; }
-  #controls #basetabs button:disabled { opacity:.45; cursor:not-allowed; }
-</style>
 <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
 </head>
 <body>
 
-<div id="warning">This map cannot tell you ice is safe. Never rely on it alone. Check the ice yourself and never go alone.</div>
+<div id="warning">Map ice data is not a safety guarantee. Check local conditions and never go alone.</div>
 <div id="map"></div>
 
 <div id="controls" class="panel">
@@ -38,12 +29,17 @@
     <button id="demoBtn" type="button">Jump to last winter (demo)</button>
     <button id="prevBtn" type="button">Show 7 days earlier</button>
     <div id="stamp"></div>
-    <div id="sykeSyncDate" style="margin-top:6px; font-size:12px; color:#334155;"></div>
+    <div id="sykeSyncDate"></div>
     <div id="caution">
       <strong>Be extra careful:</strong> open water means no ice. Areas that look different
       from the earlier date may have changing ice. Use the "7 days earlier" button to compare.
       Satellites cannot measure ice thickness.
     </div>
+    <details id="legend">
+      <summary>Satellite ice classes</summary>
+      <img id="legendImg" alt="Legend" onerror="this.style.display='none'">
+      <div class="legend-note"><span class="badge">!</span>No colour does NOT mean safe. There is no "safe" class.</div>
+    </details>
   </section>
 
   <section id="locationPanel" role="tabpanel" aria-labelledby="locationTab" hidden>
@@ -82,12 +78,6 @@
       </div>
     </div>
   </section>
-</div>
-
-<div id="legend" class="panel">
-  <strong>Satellite ice classes</strong>
-  <img id="legendImg" alt="Legend" onerror="this.style.display='none'">
-  <div style="margin-top:6px"><span class="badge">!</span>No colour does NOT mean safe. There is no "safe" class.</div>
 </div>
 
 <script>
