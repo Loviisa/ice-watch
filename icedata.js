@@ -2,6 +2,14 @@ let cachedIcePoints = [];
 let activeMarkers = [];
 let waterFillActive = false;
 const originalWaterPaints = new Map();
+const mockIceUsers = [
+  { name: "Demo user A", initials: "A", place: "Näsijärvi", lon: 23.78, lat: 61.55 },
+  { name: "Demo user B", initials: "B", place: "Pyhäjärvi", lon: 23.68, lat: 61.48 },
+  { name: "Demo user C", initials: "C", place: "Päijänne", lon: 25.55, lat: 61.78 },
+  { name: "Demo user D", initials: "D", place: "Vesijärvi", lon: 25.62, lat: 61.03 }
+];
+let mockUserMarkers = [];
+let showMockUsers = false;
 
 function resolveMeasurementForDate(pt, selectedDateStr) {
   const recs = Array.isArray(pt.records) ? pt.records : [];
@@ -64,6 +72,39 @@ function createCirclePolygon(lon, lat, radiusKm, steps = 32) {
   return coords;
 }
 
+function buildIceFillGeoJson(selectedDateStr) {
+  const iceRings = [];
+  const noIceRings = [];
+
+  cachedIcePoints.forEach(pt => {
+    const resolved = resolveMeasurementForDate(pt, selectedDateStr);
+    const iceVal = resolved.ice_cm ?? 0;
+    const ring = createCirclePolygon(pt.lon, pt.lat, 14);
+    if (iceVal > 0) {
+      iceRings.push(ring);
+    } else {
+      noIceRings.push(ring);
+    }
+  });
+
+  return {
+    iceMultiPolygon: {
+      type: "Feature",
+      geometry: {
+        type: "MultiPolygon",
+        coordinates: iceRings.map(r => [r])
+      }
+    },
+    noIceMultiPolygon: {
+      type: "Feature",
+      geometry: {
+        type: "MultiPolygon",
+        coordinates: noIceRings.map(r => [r])
+      }
+    }
+  };
+}
+
 function buildCloudHatchGeoJson(selectedDateStr) {
   const cloudRings = [];
   cachedIcePoints.forEach(pt => {
@@ -96,7 +137,6 @@ function ensureCloudHatchPattern() {
   ctx.strokeStyle = "rgba(15, 23, 42, 0.42)";
   ctx.lineWidth = 1.4;
 
-  // Аккуратный диагональный штрих под 45°
   ctx.beginPath();
   ctx.moveTo(-size, size);
   ctx.lineTo(size * 2, -size);
@@ -124,11 +164,20 @@ function findFirstSymbolLayerId(layers) {
 function applyWaterFillMode(selectedDateStr) {
   if (typeof map === "undefined" || !map.isStyleLoaded()) return;
 
+  const waterFillLegend = document.getElementById("waterFillLegend");
+  if (waterFillLegend) {
+    waterFillLegend.hidden = !waterFillActive;
+  }
+
   const style = map.getStyle();
   if (!style || !Array.isArray(style.layers)) return;
 
-  if (map.getLayer("cloud-hatch-layer")) map.removeLayer("cloud-hatch-layer");
-  if (map.getSource("cloud-hatch-src")) map.removeSource("cloud-hatch-src");
+  ["osm-ice-white-layer", "osm-ice-dark-layer", "cloud-hatch-layer"].forEach(id => {
+    if (map.getLayer(id)) map.removeLayer(id);
+  });
+  ["osm-ice-white-src", "osm-ice-dark-src", "cloud-hatch-src"].forEach(id => {
+    if (map.getSource(id)) map.removeSource(id);
+  });
 
   if (!waterFillActive) {
     originalWaterPaints.forEach((saved, layerId) => {
@@ -197,6 +246,38 @@ function applyWaterFillMode(selectedDateStr) {
     }
   });
 
+  const isOsmRaster = style.layers.some(l => l.type === "raster" && l.id === "osm");
+  if (isOsmRaster) {
+    const fillZones = buildIceFillGeoJson(selectedDateStr);
+
+    if (fillZones.noIceMultiPolygon.geometry.coordinates.length > 0) {
+      map.addSource("osm-ice-dark-src", { type: "geojson", data: fillZones.noIceMultiPolygon });
+      map.addLayer({
+        id: "osm-ice-dark-layer",
+        type: "fill",
+        source: "osm-ice-dark-src",
+        paint: {
+          "fill-color": "#1e293b",
+          "fill-opacity": 0.35
+        }
+      }, beforeSymbolId);
+    }
+
+    if (fillZones.iceMultiPolygon.geometry.coordinates.length > 0) {
+      map.addSource("osm-ice-white-src", { type: "geojson", data: fillZones.iceMultiPolygon });
+      map.addLayer({
+        id: "osm-ice-white-layer",
+        type: "fill",
+        source: "osm-ice-white-src",
+        paint: {
+          "fill-color": "#ffffff",
+          "fill-opacity": 0.65,
+          "fill-outline-color": "#0f172a"
+        }
+      }, beforeSymbolId);
+    }
+  }
+
   ensureCloudHatchPattern();
   const cloudGeoJson = buildCloudHatchGeoJson(selectedDateStr);
   if (cloudGeoJson.geometry.coordinates.length > 0 && map.hasImage("cloud-hatch-pattern")) {
@@ -217,6 +298,7 @@ function renderIceMarkers(selectedDateStr) {
   activeMarkers.forEach(m => m.remove());
   activeMarkers = [];
 
+  renderMockIceUsers(selectedDateStr);
   applyWaterFillMode(selectedDateStr);
 
   cachedIcePoints.forEach(pt => {
@@ -251,6 +333,46 @@ function renderIceMarkers(selectedDateStr) {
   });
 }
 
+function renderMockIceUsers(selectedDateStr) {
+  mockUserMarkers.forEach(marker => marker.remove());
+  mockUserMarkers = [];
+
+  const button = document.getElementById("mockUsersBtn");
+  const status = document.getElementById("mockUsersStatus");
+  const demoDate = selectedDateStr === "2025-04-04";
+  if (!demoDate) showMockUsers = false;
+
+  if (button) {
+    button.disabled = !demoDate;
+    button.setAttribute("aria-pressed", String(showMockUsers));
+    button.textContent = showMockUsers ? "Hide other users" : "Show other users";
+  }
+  if (status) {
+    status.textContent = demoDate
+      ? showMockUsers
+        ? `Showing ${mockIceUsers.length} mock user locations for 04.04.2025. These are sample locations, not real users.`
+        : "Sample user locations are available for 04.04.2025 only."
+      : "Mock locations are available only on 04.04.2025.";
+  }
+
+  if (!demoDate || !showMockUsers) return;
+
+  mockIceUsers.forEach(user => {
+    const element = document.createElement("div");
+    element.className = "mock-user-pin";
+    element.textContent = user.initials;
+    element.setAttribute("role", "img");
+    element.setAttribute("aria-label", `${user.name}, mock location on ${user.place}`);
+
+    const marker = new maplibregl.Marker({ element, anchor: "center" })
+      .setLngLat([user.lon, user.lat])
+      .setPopup(new maplibregl.Popup({ offset: 18, closeButton: false })
+        .setText(`${user.name} · on the ice · ${user.place} · mock location`))
+      .addTo(map);
+    mockUserMarkers.push(marker);
+  });
+}
+
 async function loadIcePointsFromJson(url = "./ice_points.json") {
   const res = await fetch(url);
   if (!res.ok) throw new Error("Failed to load ice JSON");
@@ -271,6 +393,14 @@ async function loadIcePointsFromJson(url = "./ice_points.json") {
     dateInput.addEventListener("change", () => renderIceMarkers(dateInput.value));
   }
 
+  const mockUsersBtn = document.getElementById("mockUsersBtn");
+  if (mockUsersBtn) {
+    mockUsersBtn.addEventListener("click", () => {
+      showMockUsers = !showMockUsers;
+      renderIceMarkers(getActiveDate());
+    });
+  }
+
   ["demoBtn", "prevBtn"].forEach(id => {
     const btn = document.getElementById(id);
     if (btn) {
@@ -283,9 +413,9 @@ async function loadIcePointsFromJson(url = "./ice_points.json") {
     waterFillBtn.addEventListener("click", () => {
       waterFillActive = !waterFillActive;
       const waterFillLegend = document.getElementById("waterFillLegend");
-        if (waterFillLegend) {
-          waterFillLegend.hidden = !waterFillActive;
-        }
+      if (waterFillLegend) {
+        waterFillLegend.hidden = !waterFillActive;
+      }
       waterFillBtn.setAttribute("aria-pressed", String(waterFillActive));
       waterFillBtn.textContent = waterFillActive
         ? "Reset water & sea colors"

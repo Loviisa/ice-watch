@@ -6,10 +6,26 @@
 <title>Ice Watch Finland</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
 <link rel="stylesheet" href="./style.css">
+<style>
+  .mock-user-pin {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #7c3aed;
+    box-shadow: 0 1px 5px rgba(31, 51, 42, 0.4);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+</style>
 <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
 </head>
 <body>
 
+<div id="warning">Map ice data is not a safety guarantee. Check local conditions and never go alone.</div>
 <div id="map"></div>
 
 <div id="controls" class="panel">
@@ -25,6 +41,8 @@
     </div>
     <label for="date">Measurement date</label>
     <input type="date" id="date">
+    <button id="mockUsersBtn" type="button" aria-pressed="false" disabled>Show other users</button>
+    <div id="mockUsersStatus" role="status" aria-live="polite">Mock locations are available only on 04.04.2025.</div>
     <button id="demoBtn" type="button">Jump to last winter (demo)</button>
     <button id="prevBtn" type="button">Show 7 days earlier</button>
     <button id="waterFillBtn" type="button" aria-pressed="false">Fill lakes, rivers &amp; sea by ice</button>
@@ -69,6 +87,7 @@
     <div class="rescue-share">
       <strong>Rescue location sharing</strong>
       <span class="badge">DEMO · LOCAL ONLY</span>
+      <p>This is not an emergency alert. It starts demo tracking; no location is sent to responders because no API is connected.</p>
       <button id="rescueShareButton" class="rescue-share-button" type="button" aria-pressed="false">Share my location</button>
       <button id="rescueStopButton" class="rescue-stop-button" type="button" hidden>Stop sharing</button>
       <div id="rescueShareStatus" class="location-status" role="status" aria-live="polite">Not active. Nothing is being sent.</div>
@@ -78,6 +97,14 @@
       </div>
     </div>
   </section>
+</div>
+
+<div id="waterFillLegend" class="panel" hidden>
+  <strong>Ice &amp; cloud fill</strong>
+  <div class="fill-key-row"><span class="fill-swatch fill-swatch-ice"></span><span>Measured ice (&gt; 0 cm)</span></div>
+  <div class="fill-key-row"><span class="fill-swatch fill-swatch-no-ice"></span><span>No ice / 0 cm</span></div>
+  <div class="fill-key-row"><span class="fill-swatch fill-swatch-cloud"></span><span>Cloud cover zone</span></div>
+  <div class="fill-key-note"><span class="badge">!</span>Not a safety guarantee.</div>
 </div>
 
 <script>
@@ -265,7 +292,7 @@ function updateRescueShareButton() {
   rescueStopButton.hidden = !rescueShareActive;
   rescueShareStatus.textContent = rescueShareActive
     ? hasCurrentLocation
-      ? "Location tracking is active."
+      ? "Location tracking is active. No location is sent to responders in this demo."
       : "Waiting for location permission or a GPS fix…"
     : "Not active. Nothing is being sent.";
 }
@@ -372,6 +399,7 @@ communityToggle.addEventListener("change", () => {
 </script>
 
 <script src="./icedata.js"></script>
+<<<<<<< HEAD
 <script type="module" src="./satellites.js"></script>
 <div id="waterFillLegend" class="panel" hidden>
   <strong>Ice &amp; cloud fill</strong>
@@ -380,5 +408,7 @@ communityToggle.addEventListener("change", () => {
   <div class="fill-key-row"><span class="fill-swatch fill-swatch-cloud"></span><span>Cloud cover zone</span></div>
   <div class="fill-key-note"><span class="badge">!</span>Not a safety guarantee.</div>
 </div>
+=======
+>>>>>>> 22fd2ae69e5536e008573600c974a9ac763b0c72
 </body>
-</html> 
+</html>
