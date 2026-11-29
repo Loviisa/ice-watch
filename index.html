@@ -67,7 +67,6 @@
     <div class="rescue-share">
       <strong>Rescue location sharing</strong>
       <span class="badge">DEMO · LOCAL ONLY</span>
-      <p>This is not an emergency alert. It starts demo tracking; no location is sent to responders because no API is connected.</p>
       <button id="rescueShareButton" class="rescue-share-button" type="button" aria-pressed="false">Share my location</button>
       <button id="rescueStopButton" class="rescue-stop-button" type="button" hidden>Stop sharing</button>
       <div id="rescueShareStatus" class="location-status" role="status" aria-live="polite">Not active. Nothing is being sent.</div>
@@ -264,7 +263,7 @@ function updateRescueShareButton() {
   rescueStopButton.hidden = !rescueShareActive;
   rescueShareStatus.textContent = rescueShareActive
     ? hasCurrentLocation
-      ? "Location tracking is active. No location is sent to responders in this demo."
+      ? "Location tracking is active."
       : "Waiting for location permission or a GPS fix…"
     : "Not active. Nothing is being sent.";
 }
