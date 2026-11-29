@@ -71,12 +71,55 @@
   #mockUsersStatus.location-status {
     margin-top: 5px;
   }
+  .satellite-info {
+    top: 14px;
+    right: 54px;
+    left: auto;
+    bottom: auto;
+    width: min(300px, calc(100vw - 80px));
+    padding: 12px 14px;
+  }
+  .satellite-info-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .satellite-legend {
+    display: flex;
+    gap: 14px;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .satellite-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .satellite-key {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .satellite-key.copernicus {
+    background: #2563eb;
+  }
+  .satellite-key.galileo {
+    background: #059669;
+  }
+  .satellite-note {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+  }
 </style>
 <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
 </head>
 <body>
 
-<div id="warning">Map ice data is not a safety guarantee. Check local conditions and never go alone.</div>
 <div id="map"></div>
 
 <div id="controls" class="panel">
@@ -97,6 +140,7 @@
     <div id="mockUsersStatus" class="location-status" role="status" aria-live="polite" hidden>Mock locations are available only on 04.04.2025.</div>
     <button id="prevBtn" type="button">Show 7 days earlier</button>
     <button id="waterFillBtn" type="button" aria-pressed="false">Fill lakes, rivers &amp; sea by ice</button>
+    <button id="satelliteToggle" type="button" aria-pressed="false">Show Copernicus &amp; Galileo</button>
 
     <div id="stamp"></div>
     <div id="sykeSyncDate"></div>
@@ -143,6 +187,19 @@
   </section>
 </div>
 
+<aside id="satelliteInfo" class="panel satellite-info" aria-labelledby="satelliteInfoTitle" hidden>
+  <div class="satellite-info-heading">
+    <strong id="satelliteInfoTitle">Satellite positions</strong>
+    <span class="badge">ESTIMATED</span>
+  </div>
+  <div id="satelliteStatus" role="status" aria-live="polite">Satellite positions are off.</div>
+  <div id="satelliteLegend" class="satellite-legend" hidden>
+    <span><i class="satellite-key copernicus"></i><strong>Copernicus</strong></span>
+    <span><i class="satellite-key galileo"></i><strong>Galileo</strong></span>
+  </div>
+  <p class="satellite-note">Points are calculated ground projections from public orbital data, not live telemetry; feeds are cached in this browser for two hours. Pan or zoom out to see positions outside Finland; Galileo does not pass over Finland.</p>
+</aside>
+
 <div id="waterFillLegend" class="panel" hidden>
   <strong>Ice &amp; cloud fill</strong>
   <div class="fill-key-row"><span class="fill-swatch fill-swatch-ice"></span><span>Measured ice (&gt; 0 cm)</span></div>
@@ -176,6 +233,7 @@ const NLS_STYLE = NLS_API_KEY
     "?TileMatrixSet=WGS84_Pseudo-Mercator&api-key=" + encodeURIComponent(NLS_API_KEY)
   : null;
 let baseName = NLS_STYLE ? "nls" : "osm";
+window.iceWatchBaseName = baseName;
 
 const map = new maplibregl.Map({
   container: "map",
@@ -183,6 +241,8 @@ const map = new maplibregl.Map({
   center: [25.0, 61.2],
   zoom: 7
 });
+window.iceWatchMap = map;
+window.iceWatchMapStyleLoaded = false;
 map.addControl(new maplibregl.NavigationControl(), "top-right");
 
 let attrControl = null;
@@ -190,7 +250,7 @@ function setAttribution() {
   if (attrControl) map.removeControl(attrControl);
   attrControl = new maplibregl.AttributionControl({
     compact: true,
-    customAttribution: "Station data: SYKE / Open-Meteo" +
+    customAttribution: "Station data: SYKE / Open-Meteo | Satellite orbit data: CelesTrak" +
       (baseName === "nls" ? " | Base map: © Maanmittauslaitos (CC BY 4.0)" : "")
   });
   map.addControl(attrControl);
@@ -206,9 +266,17 @@ function updateTabs() {
 function setBase(name) {
   if (name === baseName || (name === "nls" && !NLS_STYLE)) return;
   baseName = name;
+  window.iceWatchBaseName = baseName;
+  window.iceWatchMapStyleLoaded = false;
+  if (typeof window.resetWaterFillOverride === "function") {
+    window.resetWaterFillOverride();
+  }
   map.setStyle(name === "nls" ? NLS_STYLE : OSM_STYLE, { diff: false });
   updateTabs();
   setAttribution();
+  if (typeof window.syncWaterFillByBaseMap === "function") {
+    setTimeout(() => window.syncWaterFillByBaseMap(), 80);
+  }
 }
 
 let currentDate = daysAgo(2);
@@ -219,7 +287,10 @@ function setDateDisplay(date) {
   document.getElementById("stamp").innerHTML = "<strong>Selected date:</strong> " + date;
 }
 
-map.on("style.load", () => setDateDisplay(currentDate));
+map.on("style.load", () => {
+  window.iceWatchMapStyleLoaded = true;
+  setDateDisplay(currentDate);
+});
 
 updateTabs();
 document.getElementById("tabOsm").addEventListener("click", () => setBase("osm"));
@@ -437,5 +508,6 @@ communityToggle.addEventListener("change", () => {
 </script>
 
 <script src="./icedata.js"></script>
+<script type="module" src="./satellites.js"></script>
 </body>
 </html>
