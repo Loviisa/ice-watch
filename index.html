@@ -23,21 +23,58 @@
 <div id="map"></div>
 
 <div id="controls" class="panel">
-  <div id="basetabs" role="group" aria-label="Base map">
-    <button id="tabOsm" type="button" aria-pressed="false">OpenStreetMap</button>
-    <button id="tabNls" type="button" aria-pressed="false">Finnish map (NLS)</button>
+  <div id="appTabs" role="tablist" aria-label="App sections">
+    <button id="mapTab" type="button" role="tab" aria-selected="true" aria-controls="mapPanel">Map</button>
+    <button id="locationTab" type="button" role="tab" aria-selected="false" aria-controls="locationPanel" tabindex="-1">My location</button>
   </div>
-  <label for="date">Satellite date</label>
-  <input type="date" id="date">
-  <button id="demoBtn" type="button">Jump to last winter (demo)</button>
-  <button id="prevBtn" type="button">Show 7 days earlier</button>
-  <div id="stamp"></div>
-  <div id="sykeSyncDate" style="margin-top:6px; font-size:12px; color:#334155;"></div>
-  <div id="caution">
-    <strong>Be extra careful:</strong> open water means no ice. Areas that look different
-    from the earlier date may have changing ice. Use the "7 days earlier" button to compare.
-    Satellites cannot measure ice thickness.
-  </div>
+
+  <section id="mapPanel" role="tabpanel" aria-labelledby="mapTab">
+    <div id="basetabs" role="group" aria-label="Base map">
+      <button id="tabOsm" type="button" aria-pressed="false">OpenStreetMap</button>
+      <button id="tabNls" type="button" aria-pressed="false">Finnish map (NLS)</button>
+    </div>
+    <label for="date">Satellite date</label>
+    <input type="date" id="date">
+    <button id="demoBtn" type="button">Jump to last winter (demo)</button>
+    <button id="prevBtn" type="button">Show 7 days earlier</button>
+    <div id="stamp"></div>
+    <div id="sykeSyncDate" style="margin-top:6px; font-size:12px; color:#334155;"></div>
+    <div id="caution">
+      <strong>Be extra careful:</strong> open water means no ice. Areas that look different
+      from the earlier date may have changing ice. Use the "7 days earlier" button to compare.
+      Satellites cannot measure ice thickness.
+    </div>
+  </section>
+
+  <section id="locationPanel" role="tabpanel" aria-labelledby="locationTab" hidden>
+    <div class="account-heading">
+      <strong>Demo account</strong>
+      <span class="badge">SIGNED IN · DEMO</span>
+    </div>
+    <p class="demo-note">Prototype only. This page has no real login or server.</p>
+
+    <label class="choice-row" for="locationToggle">
+      <input id="locationToggle" type="checkbox">
+      <span><strong>Show my live location on this map</strong><br><small>Uses your device's location while enabled.</small></span>
+    </label>
+    <div id="locationStatus" class="location-status" role="status" aria-live="polite">Location is off.</div>
+
+    <label class="choice-row" for="onIceToggle">
+      <input id="onIceToggle" type="checkbox" disabled>
+      <span><strong>I'm currently on the ice</strong><br><small>Self-reported; the app cannot verify ice conditions.</small></span>
+    </label>
+    <label class="choice-row" for="communityToggle">
+      <input id="communityToggle" type="checkbox" disabled>
+      <span><strong>Share with app users</strong><br><small>Demo only: not transmitted or visible to other users.</small></span>
+    </label>
+    <div id="communityStatus" class="location-status" role="status" aria-live="polite">Community sharing is off.</div>
+
+    <div class="rescue-placeholder">
+      <strong>Rescue professionals</strong>
+      <span class="badge">NOT CONNECTED</span>
+      <p>No rescue service receives your location. This demo does not contact emergency services.</p>
+    </div>
+  </section>
 </div>
 
 <div id="legend" class="panel">
@@ -51,7 +88,7 @@ const NLS_API_KEY = "76aeca5e-492a-4b05-873d-b8c66a96d9f0";
 
 const SYKE_WMS = "https://geoserver2.ymparisto.fi/geoserver/eo/wms";
 const ICE_LAYER = "eo:EO_MR_VIIRS_LIE";
-const DEMO_DATE = "2025-03-01";
+const DEMO_DATE = "2025-04-04";
 
 function iso(d) { return d.toISOString().slice(0, 10); }
 function daysAgo(n) { const d = new Date(); d.setUTCDate(d.getUTCDate() - n); return iso(d); }
@@ -147,6 +184,28 @@ updateTabs();
 document.getElementById("tabOsm").addEventListener("click", () => setBase("osm"));
 document.getElementById("tabNls").addEventListener("click", () => setBase("nls"));
 
+function showAppTab(tabName) {
+  const isMapTab = tabName === "map";
+  document.getElementById("mapPanel").hidden = !isMapTab;
+  document.getElementById("locationPanel").hidden = isMapTab;
+  document.getElementById("mapTab").setAttribute("aria-selected", String(isMapTab));
+  document.getElementById("locationTab").setAttribute("aria-selected", String(!isMapTab));
+  document.getElementById("mapTab").tabIndex = isMapTab ? 0 : -1;
+  document.getElementById("locationTab").tabIndex = isMapTab ? -1 : 0;
+}
+
+document.getElementById("mapTab").addEventListener("click", () => showAppTab("map"));
+document.getElementById("locationTab").addEventListener("click", () => showAppTab("location"));
+document.getElementById("appTabs").addEventListener("keydown", event => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  const nextTab = event.target.id === "mapTab"
+    ? document.getElementById("locationTab")
+    : document.getElementById("mapTab");
+  nextTab.focus();
+  nextTab.click();
+});
+
 document.getElementById("date").addEventListener("change", e => {
   if (e.target.value) setIce(e.target.value);
 });
@@ -155,6 +214,99 @@ document.getElementById("prevBtn").addEventListener("click", () => {
   const d = new Date(currentDate + "T00:00:00Z");
   d.setUTCDate(d.getUTCDate() - 7);
   setIce(iso(d));
+});
+
+let locationWatchId = null;
+let myLocationMarker = null;
+let hasCurrentLocation = false;
+const locationToggle = document.getElementById("locationToggle");
+const onIceToggle = document.getElementById("onIceToggle");
+const communityToggle = document.getElementById("communityToggle");
+const locationStatus = document.getElementById("locationStatus");
+const communityStatus = document.getElementById("communityStatus");
+
+function stopLocationSharing(statusMessage) {
+  if (locationWatchId !== null) {
+    navigator.geolocation.clearWatch(locationWatchId);
+    locationWatchId = null;
+  }
+  locationToggle.checked = false;
+  if (myLocationMarker) {
+    myLocationMarker.remove();
+    myLocationMarker = null;
+  }
+  hasCurrentLocation = false;
+  onIceToggle.checked = false;
+  onIceToggle.disabled = true;
+  communityToggle.checked = false;
+  communityToggle.disabled = true;
+  communityStatus.textContent = "Community sharing is off.";
+  locationStatus.textContent = statusMessage;
+}
+
+function enableLocationSharing() {
+  if (!navigator.geolocation) {
+    locationToggle.checked = false;
+    locationStatus.textContent = "This browser does not support location.";
+    return;
+  }
+
+  locationStatus.textContent = "Waiting for your device location…";
+  locationWatchId = navigator.geolocation.watchPosition(
+    position => {
+      const { latitude, longitude } = position.coords;
+      if (!myLocationMarker) {
+        const element = document.createElement("div");
+        element.className = "my-location-pin";
+        myLocationMarker = new maplibregl.Marker({ element })
+          .setLngLat([longitude, latitude])
+          .setPopup(new maplibregl.Popup({ offset: 14 }).setText("Your location — shown on this device only"))
+          .addTo(map);
+        map.flyTo({ center: [longitude, latitude], zoom: Math.max(map.getZoom(), 12) });
+      } else {
+        myLocationMarker.setLngLat([longitude, latitude]);
+      }
+
+      hasCurrentLocation = true;
+      onIceToggle.disabled = false;
+      communityToggle.disabled = !onIceToggle.checked;
+      locationStatus.textContent = "Your location is shown on this device only.";
+      if (communityToggle.checked) {
+        communityStatus.textContent = "Demo sharing is on here only; no location is sent to other users.";
+      }
+    },
+    error => {
+      const messages = {
+        1: "Location permission was denied. Allow it in your browser settings to continue.",
+        2: "Your location is currently unavailable. Try again when your device has a location fix.",
+        3: "Getting your location timed out. Try again."
+      };
+      stopLocationSharing(messages[error.code] || "Could not get your location.");
+    },
+    { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 }
+  );
+}
+
+locationToggle.addEventListener("change", () => {
+  if (locationToggle.checked) {
+    enableLocationSharing();
+  } else {
+    stopLocationSharing("Location is off.");
+  }
+});
+
+onIceToggle.addEventListener("change", () => {
+  communityToggle.disabled = !hasCurrentLocation || !onIceToggle.checked;
+  if (!onIceToggle.checked) {
+    communityToggle.checked = false;
+    communityStatus.textContent = "Community sharing is off.";
+  }
+});
+
+communityToggle.addEventListener("change", () => {
+  communityStatus.textContent = communityToggle.checked
+    ? "Demo sharing is on here only; no location is sent to other users."
+    : "Community sharing is off.";
 });
 </script>
 
