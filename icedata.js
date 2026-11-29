@@ -10,6 +10,7 @@ const mockIceUsers = [
 ];
 let mockUserMarkers = [];
 let showMockUsers = false;
+let demoButtonClicked = false;
 
 function resolveMeasurementForDate(pt, selectedDateStr) {
   const recs = Array.isArray(pt.records) ? pt.records : [];
@@ -343,11 +344,13 @@ function renderMockIceUsers(selectedDateStr) {
   if (!demoDate) showMockUsers = false;
 
   if (button) {
+    button.hidden = !demoButtonClicked || !demoDate;
     button.disabled = !demoDate;
     button.setAttribute("aria-pressed", String(showMockUsers));
     button.textContent = showMockUsers ? "Hide other users" : "Show other users";
   }
   if (status) {
+    status.hidden = !demoButtonClicked || !demoDate;
     status.textContent = demoDate
       ? showMockUsers
         ? `Showing ${mockIceUsers.length} mock user locations for 04.04.2025. These are sample locations, not real users.`
@@ -404,7 +407,10 @@ async function loadIcePointsFromJson(url = "./ice_points.json") {
   ["demoBtn", "prevBtn"].forEach(id => {
     const btn = document.getElementById(id);
     if (btn) {
-      btn.addEventListener("click", () => setTimeout(() => renderIceMarkers(getActiveDate()), 50));
+      btn.addEventListener("click", () => {
+        if (id === "demoBtn") demoButtonClicked = true;
+        setTimeout(() => renderIceMarkers(getActiveDate()), 50);
+      });
     }
   });
 
