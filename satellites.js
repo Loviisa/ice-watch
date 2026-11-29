@@ -2,6 +2,7 @@ import * as satellite from "https://cdn.jsdelivr.net/npm/satellite.js@7.2.0/+esm
 
 const map = window.iceWatchMap;
 const toggle = document.getElementById("satelliteToggle");
+const info = document.getElementById("satelliteInfo");
 const status = document.getElementById("satelliteStatus");
 const legend = document.getElementById("satelliteLegend");
 const cacheKey = "iceWatchSatelliteFeeds-v1";
@@ -341,12 +342,14 @@ toggle.addEventListener("click", async () => {
     if (map.getLayer(layerId)) map.setLayoutProperty(layerId, "visibility", "none");
     toggle.setAttribute("aria-pressed", "false");
     toggle.textContent = "Show Copernicus & Galileo";
+    info.hidden = true;
     legend.hidden = true;
     status.textContent = "Satellite positions are off.";
     return;
   }
 
   toggle.disabled = true;
+  info.hidden = false;
   status.textContent = "Loading public orbital data…";
   try {
     const cache = await loadFeeds();
@@ -368,6 +371,7 @@ toggle.addEventListener("click", async () => {
     layerVisible = false;
     toggle.setAttribute("aria-pressed", "false");
     toggle.textContent = "Show Copernicus & Galileo";
+    info.hidden = false;
     legend.hidden = true;
   } finally {
     toggle.disabled = false;

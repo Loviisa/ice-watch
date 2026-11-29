@@ -76,7 +76,6 @@
 </head>
 <body>
 
-<div id="warning">Map ice data is not a safety guarantee. Check local conditions and never go alone.</div>
 <div id="map"></div>
 
 <div id="controls" class="panel">
@@ -96,12 +95,6 @@
     <button id="prevBtn" type="button">Show 7 days earlier</button>
     <button id="waterFillBtn" type="button" aria-pressed="false">Fill lakes, rivers &amp; sea by ice</button>
     <button id="satelliteToggle" type="button" aria-pressed="false">Show Copernicus &amp; Galileo</button>
-    <div id="satelliteStatus" role="status" aria-live="polite">Satellite positions are off.</div>
-    <div id="satelliteLegend" class="satellite-legend" hidden>
-      <span><i class="satellite-key copernicus"></i>Copernicus</span>
-      <span><i class="satellite-key galileo"></i>Galileo</span>
-    </div>
-    <p class="satellite-note">Points are calculated ground projections from public orbital data, not live telemetry; feeds are cached in this browser for two hours. Pan or zoom out to see positions outside Finland; Galileo does not pass over Finland.</p>
 
     <div id="stamp"></div>
     <div id="sykeSyncDate"></div>
@@ -149,6 +142,19 @@
     </div>
   </section>
 </div>
+
+<aside id="satelliteInfo" class="panel satellite-info" aria-labelledby="satelliteInfoTitle" hidden>
+  <div class="satellite-info-heading">
+    <strong id="satelliteInfoTitle">Satellite positions</strong>
+    <span class="badge">ESTIMATED</span>
+  </div>
+  <div id="satelliteStatus" role="status" aria-live="polite">Satellite positions are off.</div>
+  <div id="satelliteLegend" class="satellite-legend" hidden>
+    <span><i class="satellite-key copernicus"></i><strong>Copernicus</strong></span>
+    <span><i class="satellite-key galileo"></i><strong>Galileo</strong></span>
+  </div>
+  <p class="satellite-note">Points are calculated ground projections from public orbital data, not live telemetry; feeds are cached in this browser for two hours. Pan or zoom out to see positions outside Finland; Galileo does not pass over Finland.</p>
+</aside>
 
 <div id="waterFillLegend" class="panel" hidden>
   <strong>Ice &amp; cloud fill</strong>
