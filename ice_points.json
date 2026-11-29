@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T08:21:19.202640+00:00",
+  "generated_at": "2026-11-29T09:33:45.056750+00:00",
   "latest_syke_satellite_date": "2026-11-29",
   "total_points": 46,
   "points": [
@@ -34,8 +34,8 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "freezing_likely",
-      "forecast_summary": "Freezing expected (~7.9 cm new ice possible in sheltered bays)",
-      "forecast_fdd_7d": 19.5,
+      "forecast_summary": "Freezing expected (~8.0 cm new ice possible in sheltered bays)",
+      "forecast_fdd_7d": 19.9,
       "forecast_tdd_7d": 1.1
     },
     {
@@ -70,7 +70,7 @@
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "freezing_likely",
       "forecast_summary": "Freezing expected (~9.3 cm new ice possible in sheltered bays)",
-      "forecast_fdd_7d": 26.9,
+      "forecast_fdd_7d": 26.8,
       "forecast_tdd_7d": 1.6
     },
     {
@@ -105,7 +105,7 @@
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "freezing_likely",
       "forecast_summary": "Freezing expected (~7.7 cm new ice possible in sheltered bays)",
-      "forecast_fdd_7d": 18.4,
+      "forecast_fdd_7d": 18.2,
       "forecast_tdd_7d": 1.5
     },
     {
@@ -140,7 +140,7 @@
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "freezing_likely",
       "forecast_summary": "Freezing expected (~7.9 cm new ice possible in sheltered bays)",
-      "forecast_fdd_7d": 19.4,
+      "forecast_fdd_7d": 19.3,
       "forecast_tdd_7d": 2.0
     },
     {
@@ -174,8 +174,8 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "thin_crust_possible",
-      "forecast_summary": "Light frost (FDD 15.5): thin fragile crust possible, open water remains",
-      "forecast_fdd_7d": 15.5,
+      "forecast_summary": "Light frost (FDD 15.4): thin fragile crust possible, open water remains",
+      "forecast_fdd_7d": 15.4,
       "forecast_tdd_7d": 1.8
     },
     {
@@ -245,7 +245,7 @@
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "freezing_likely",
       "forecast_summary": "Freezing expected (~9.9 cm new ice possible in sheltered bays)",
-      "forecast_fdd_7d": 30.1,
+      "forecast_fdd_7d": 30.3,
       "forecast_tdd_7d": 1.0
     },
     {
@@ -280,7 +280,7 @@
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "freezing_likely",
       "forecast_summary": "Freezing expected (~9.2 cm new ice possible in sheltered bays)",
-      "forecast_fdd_7d": 26.1,
+      "forecast_fdd_7d": 26.2,
       "forecast_tdd_7d": 1.5
     },
     {
@@ -314,8 +314,8 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 2.2, TDD 2.9)",
-      "forecast_fdd_7d": 2.2,
+      "forecast_summary": "Too warm for ice formation (FDD 2.1, TDD 2.9)",
+      "forecast_fdd_7d": 2.1,
       "forecast_tdd_7d": 2.9
     },
     {
@@ -349,8 +349,8 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 3.3, TDD 2.6)",
-      "forecast_fdd_7d": 3.3,
+      "forecast_summary": "Too warm for ice formation (FDD 3.1, TDD 2.6)",
+      "forecast_fdd_7d": 3.1,
       "forecast_tdd_7d": 2.6
     },
     {
@@ -489,8 +489,8 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 3.3, TDD 2.4)",
-      "forecast_fdd_7d": 3.3,
+      "forecast_summary": "Too warm for ice formation (FDD 3.4, TDD 2.4)",
+      "forecast_fdd_7d": 3.4,
       "forecast_tdd_7d": 2.4
     },
     {
@@ -523,8 +523,8 @@
         }
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
-      "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 5.0, TDD 2.9)",
+      "forecast_trend": "thin_crust_possible",
+      "forecast_summary": "Light frost (FDD 5.0): thin fragile crust possible, open water remains",
       "forecast_fdd_7d": 5.0,
       "forecast_tdd_7d": 2.9
     },
@@ -629,9 +629,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 1.2, TDD 6.3)",
+      "forecast_summary": "Too warm for ice formation (FDD 1.2, TDD 6.4)",
       "forecast_fdd_7d": 1.2,
-      "forecast_tdd_7d": 6.3
+      "forecast_tdd_7d": 6.4
     },
     {
       "station_id": 19,
@@ -664,9 +664,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 1.5, TDD 6.0)",
+      "forecast_summary": "Too warm for ice formation (FDD 1.5, TDD 6.1)",
       "forecast_fdd_7d": 1.5,
-      "forecast_tdd_7d": 6.0
+      "forecast_tdd_7d": 6.1
     },
     {
       "station_id": 20,
@@ -734,9 +734,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 1.4, TDD 8.4)",
+      "forecast_summary": "Too warm for ice formation (FDD 1.4, TDD 8.5)",
       "forecast_fdd_7d": 1.4,
-      "forecast_tdd_7d": 8.4
+      "forecast_tdd_7d": 8.5
     },
     {
       "station_id": 22,
@@ -804,9 +804,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.8, TDD 7.1)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.8, TDD 7.0)",
       "forecast_fdd_7d": 0.8,
-      "forecast_tdd_7d": 7.1
+      "forecast_tdd_7d": 7.0
     },
     {
       "station_id": 24,
@@ -944,9 +944,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.8, TDD 5.2)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.8, TDD 5.1)",
       "forecast_fdd_7d": 0.8,
-      "forecast_tdd_7d": 5.2
+      "forecast_tdd_7d": 5.1
     },
     {
       "station_id": 28,
@@ -979,9 +979,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 13.7)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 13.8)",
       "forecast_fdd_7d": 0.0,
-      "forecast_tdd_7d": 13.7
+      "forecast_tdd_7d": 13.8
     },
     {
       "station_id": 29,
@@ -1014,9 +1014,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 11.6)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 11.8)",
       "forecast_fdd_7d": 0.0,
-      "forecast_tdd_7d": 11.6
+      "forecast_tdd_7d": 11.8
     },
     {
       "station_id": 30,
@@ -1049,9 +1049,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 13.3)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 13.4)",
       "forecast_fdd_7d": 0.0,
-      "forecast_tdd_7d": 13.3
+      "forecast_tdd_7d": 13.4
     },
     {
       "station_id": 31,
@@ -1084,9 +1084,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 12.9)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 13.0)",
       "forecast_fdd_7d": 0.0,
-      "forecast_tdd_7d": 12.9
+      "forecast_tdd_7d": 13.0
     },
     {
       "station_id": 32,
@@ -1119,9 +1119,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 11.0)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 11.2)",
       "forecast_fdd_7d": 0.0,
-      "forecast_tdd_7d": 11.0
+      "forecast_tdd_7d": 11.2
     },
     {
       "station_id": 33,
@@ -1154,9 +1154,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 11.8)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 11.4)",
       "forecast_fdd_7d": 0.0,
-      "forecast_tdd_7d": 11.8
+      "forecast_tdd_7d": 11.4
     },
     {
       "station_id": 34,
@@ -1189,9 +1189,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.1, TDD 10.4)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.1, TDD 10.3)",
       "forecast_fdd_7d": 0.1,
-      "forecast_tdd_7d": 10.4
+      "forecast_tdd_7d": 10.3
     },
     {
       "station_id": 35,
@@ -1224,9 +1224,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 20.3)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 20.0)",
       "forecast_fdd_7d": 0.0,
-      "forecast_tdd_7d": 20.3
+      "forecast_tdd_7d": 20.0
     },
     {
       "station_id": 36,
@@ -1259,9 +1259,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 16.5)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 16.4)",
       "forecast_fdd_7d": 0.0,
-      "forecast_tdd_7d": 16.5
+      "forecast_tdd_7d": 16.4
     },
     {
       "station_id": 37,
@@ -1329,9 +1329,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 18.7)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 18.8)",
       "forecast_fdd_7d": 0.0,
-      "forecast_tdd_7d": 18.7
+      "forecast_tdd_7d": 18.8
     },
     {
       "station_id": 39,
@@ -1399,9 +1399,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 24.1)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 23.9)",
       "forecast_fdd_7d": 0.0,
-      "forecast_tdd_7d": 24.1
+      "forecast_tdd_7d": 23.9
     },
     {
       "station_id": 41,
@@ -1434,9 +1434,9 @@
       ],
       "source": "SYKE EO_MR_VIIRS_LIE + historical records",
       "forecast_trend": "no_ice",
-      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 18.8)",
+      "forecast_summary": "Too warm for ice formation (FDD 0.0, TDD 18.6)",
       "forecast_fdd_7d": 0.0,
-      "forecast_tdd_7d": 18.8
+      "forecast_tdd_7d": 18.6
     },
     {
       "station_id": 42,
