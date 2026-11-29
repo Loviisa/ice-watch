@@ -11,35 +11,26 @@
   --shadow: 0 12px 32px rgba(31, 51, 42, 0.15);
 }
 
-* { box-sizing: border-box; }
-html, body {
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
   height: 100%;
   margin: 0;
   color: var(--ink);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-button, input { font: inherit; }
 
-#warning {
-  position: fixed;
-  z-index: 6;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: 9px 14px;
-  background: var(--danger);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
+button,
+input {
+  font: inherit;
 }
 
 #map {
   position: absolute;
-  top: 38px;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
 }
 
 .panel {
@@ -54,17 +45,23 @@ button, input { font: inherit; }
 }
 
 #controls {
-  top: 52px;
+  top: 14px;
   left: 14px;
   width: min(360px, calc(100vw - 28px));
-  max-height: calc(100vh - 66px);
-  max-height: calc(100dvh - 66px);
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
   overflow-y: auto;
   padding: 16px;
   scrollbar-color: #c4d0c7 transparent;
   scrollbar-width: thin;
 }
-#controls label { display: block; margin-bottom: 5px; font-weight: 600; }
+
+#controls label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
 #controls input[type="date"] {
   width: 100%;
   padding: 8px 10px;
@@ -73,7 +70,11 @@ button, input { font: inherit; }
   background: var(--surface);
   color: var(--ink);
 }
-#controls input[type="checkbox"] { accent-color: var(--green); }
+
+#controls input[type="checkbox"] {
+  accent-color: var(--green);
+}
+
 #controls button {
   margin-top: 8px;
   padding: 8px 10px;
@@ -86,7 +87,9 @@ button, input { font: inherit; }
   font-weight: 600;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
-#controls button:focus-visible, #controls input:focus-visible {
+
+#controls button:focus-visible,
+#controls input:focus-visible {
   outline: 2px solid #668f7d;
   outline-offset: 2px;
 }
@@ -97,6 +100,7 @@ button, input { font: inherit; }
   margin-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
+
 #controls #appTabs button {
   flex: 1;
   margin: 0;
@@ -108,11 +112,15 @@ button, input { font: inherit; }
   color: var(--muted);
   font-size: 13px;
 }
+
 #controls #appTabs button[aria-selected="true"] {
   border-bottom-color: var(--green);
   color: var(--green);
 }
-#controls #appTabs button:focus-visible { outline-offset: -2px; }
+
+#controls #appTabs button:focus-visible {
+  outline-offset: -2px;
+}
 
 #basetabs {
   display: flex;
@@ -122,6 +130,7 @@ button, input { font: inherit; }
   border-radius: 9px;
   background: var(--surface-soft);
 }
+
 #controls #basetabs button {
   flex: 1;
   margin: 0;
@@ -134,16 +143,31 @@ button, input { font: inherit; }
   font-size: 12px;
   font-weight: 600;
 }
+
 #controls #basetabs button[aria-pressed="true"] {
   background: var(--surface);
   color: var(--green);
   box-shadow: 0 1px 3px rgba(31, 51, 42, 0.12);
 }
-#controls #basetabs button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-#mapPanel > label { margin-bottom: 6px; }
-#mapPanel > button { width: 100%; text-align: left; }
-#mapPanel > button:hover { border-color: #bdcfc2; background: var(--surface-soft); }
+#controls #basetabs button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#mapPanel > label {
+  margin-bottom: 6px;
+}
+
+#mapPanel > button {
+  width: 100%;
+  text-align: left;
+}
+
+#mapPanel > button:hover {
+  border-color: #bdcfc2;
+  background: var(--surface-soft);
+}
 
 #controls button#waterFillBtn {
   border: 1.5px solid #0f172a;
@@ -151,6 +175,7 @@ button, input { font: inherit; }
   color: #0f172a;
   font-weight: 700;
 }
+
 #controls button#waterFillBtn[aria-pressed="true"] {
   background: #0f172a;
   color: #ffffff;
@@ -158,6 +183,26 @@ button, input { font: inherit; }
 
 #stamp { margin-top: 12px; color: var(--muted); font-size: 12px; }
 #sykeSyncDate { margin-top: 6px; color: var(--muted); font-size: 11px; }
+.satellite-info {
+  position: fixed;
+  z-index: 5;
+  top: auto;
+  bottom: 86px;
+  left: auto;
+  right: 14px;
+  width: min(340px, calc(100vw - 28px));
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  padding: 14px 16px;
+}
+
+#sykeSyncDate {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
 #caution {
   margin-top: 14px;
   padding: 10px 12px;
@@ -176,7 +221,13 @@ button, input { font: inherit; }
   gap: 8px;
   font-size: 15px;
 }
-#controls .demo-note { margin: 5px 0 14px; color: var(--muted); font-size: 12px; }
+
+#controls .demo-note {
+  margin: 5px 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 #controls label.choice-row {
   display: flex;
   align-items: flex-start;
@@ -186,10 +237,28 @@ button, input { font: inherit; }
   border-bottom: 1px solid var(--line);
   font-weight: 400;
 }
-#controls .choice-row input { flex: 0 0 auto; margin: 4px 0 0; }
-#controls .choice-row strong { font-size: 13px; font-weight: 600; }
-#controls .choice-row small { color: var(--muted); font-size: 11px; font-weight: 400; }
-.location-status { margin: 5px 0 10px 25px; color: var(--muted); font-size: 12px; }
+
+#controls .choice-row input {
+  flex: 0 0 auto;
+  margin: 4px 0 0;
+}
+
+#controls .choice-row strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#controls .choice-row small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.location-status {
+  margin: 5px 0 10px 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
 
 .rescue-share {
   margin-top: 14px;
@@ -198,7 +267,14 @@ button, input { font: inherit; }
   border-radius: 10px;
   background: var(--surface-soft);
 }
-.rescue-share p { margin: 7px 0 3px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+.rescue-share p {
+  margin: 7px 0 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 #controls button.rescue-share-button {
   width: 100%;
   margin-top: 8px;
@@ -210,11 +286,28 @@ button, input { font: inherit; }
   font-size: 14px;
   font-weight: 700;
 }
-#controls button.rescue-share-button:hover { background: var(--green-hover); }
-#controls button.rescue-share-button.is-emergency { background: var(--danger); }
-#controls button.rescue-share-button.is-emergency:hover { background: var(--danger-hover); }
-#controls button.rescue-share-button:disabled { background: #7d8982; cursor: wait; }
-#controls button.rescue-share-button:focus-visible { outline-color: var(--green); }
+
+#controls button.rescue-share-button:hover {
+  background: var(--green-hover);
+}
+
+#controls button.rescue-share-button.is-emergency {
+  background: var(--danger);
+}
+
+#controls button.rescue-share-button.is-emergency:hover {
+  background: var(--danger-hover);
+}
+
+#controls button.rescue-share-button:disabled {
+  background: #7d8982;
+  cursor: wait;
+}
+
+#controls button.rescue-share-button:focus-visible {
+  outline-color: var(--green);
+}
+
 #controls button.rescue-stop-button {
   display: block;
   margin: 4px auto 0;
@@ -224,8 +317,16 @@ button, input { font: inherit; }
   font-size: 12px;
   text-decoration: underline;
 }
-#controls button.rescue-stop-button:hover { background: transparent; color: var(--ink); }
-#controls button.rescue-stop-button[hidden] { display: none; }
+
+#controls button.rescue-stop-button:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+#controls button.rescue-stop-button[hidden] {
+  display: none;
+}
+
 .rescue-112-notice {
   margin-top: 10px;
   padding: 10px;
@@ -236,7 +337,11 @@ button, input { font: inherit; }
   font-size: 12px;
   line-height: 1.5;
 }
-#controls button#dismiss112Notice { margin-left: 6px; padding: 4px 7px; }
+
+#controls button#dismiss112Notice {
+  margin-left: 6px;
+  padding: 4px 7px;
+}
 
 .badge {
   display: inline-flex;
@@ -251,8 +356,16 @@ button, input { font: inherit; }
   letter-spacing: 0.035em;
   white-space: nowrap;
 }
-.badge.verified { background: #e8f2eb; color: #286044; }
-.badge.disputed { background: #f8e9e7; color: #9c3028; }
+
+.badge.verified {
+  background: #e8f2eb;
+  color: #286044;
+}
+
+.badge.disputed {
+  background: #f8e9e7;
+  color: #9c3028;
+}
 
 .pin {
   width: 22px;
@@ -263,6 +376,7 @@ button, input { font: inherit; }
   box-shadow: 0 1px 5px rgba(31, 51, 42, 0.35);
   cursor: pointer;
 }
+
 .my-location-pin {
   width: 20px;
   height: 20px;
@@ -291,11 +405,13 @@ button, input { font: inherit; }
   user-select: none;
   transition: transform 120ms ease, box-shadow 120ms ease;
 }
+
 .ice-label-pin:hover {
   transform: scale(1.06);
   box-shadow: 0 4px 10px rgba(31, 51, 42, 0.35);
   z-index: 10;
 }
+
 .ice-label-pin .ice-dot {
   width: 6px;
   height: 6px;
@@ -309,7 +425,6 @@ button, input { font: inherit; }
 .ice-pin-medium { background: #d97706; }
 .ice-pin-thick { background: #1d4ed8; }
 
-/* Обозначение зон при активном режиме заливки воды/льда/облаков */
 #waterFillLegend {
   position: fixed;
   z-index: 6;
@@ -335,9 +450,9 @@ button, input { font: inherit; }
 
 #waterFillLegend strong {
   display: block;
+  margin-bottom: 6px;
   font-size: 13px;
   font-weight: 700;
-  margin-bottom: 6px;
 }
 
 #waterFillLegend .fill-key-row {
@@ -385,11 +500,11 @@ button, input { font: inherit; }
 
 @media (max-width: 600px) {
   #controls {
-    top: 48px;
+    top: 10px;
     left: 10px;
     width: calc(100vw - 20px);
-    max-height: calc(100vh - 60px);
-    max-height: calc(100dvh - 60px);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
     padding: 14px;
   }
 
@@ -398,5 +513,13 @@ button, input { font: inherit; }
     right: 10px;
     width: 196px;
     padding: 10px 12px;
+  }
+  .satellite-info {
+    right: 10px;
+    bottom: 86px;
+    width: min(320px, calc(100vw - 20px));
+    max-height: min(34vh, 280px);
+    max-height: min(34dvh, 280px);
+    padding: 12px;
   }
 }
